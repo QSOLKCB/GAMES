@@ -1,6 +1,8 @@
 # QSOL-IMC GAMES
 
-Native and browser-based games and interactive experiments from **QSOL-IMC**.
+[**Play all ten browser games on GitHub Pages →**](https://qsolkcb.github.io/GAMES/)
+
+Choose a game and use its start button. For the best experience use a desktop browser with WebGL enabled. Use Back to return to the collection. The Windows edition of Ternary Drift remains a separate native build.
 
 Every project is designed for local, offline play with no account or telemetry. Runtime and build requirements are documented per project.
 
@@ -8,16 +10,16 @@ Every project is designed for local, offline play with no account or telemetry. 
 
 | Game | Runtime | Status | Launch / build |
 |---|---|---|---|
-| [SOVEREIGN LATTICE](SOVEREIGN_LATTICE/) | Offline native Three.js/WebGL | Turn-based 4X: explore, colonize, research, design ships, conquer; moddable `.TXT` data | Open [`SOVEREIGN_LATTICE/index.html`](SOVEREIGN_LATTICE/index.html) |
-| [LATTICE CORSAIR](LATTICE_CORSAIR/) | Offline native Three.js/WebGL | Real-time space trading and combat in SOVEREIGN LATTICE's galaxy at war; moddable `.TXT` data | Open [`LATTICE_CORSAIR/index.html`](LATTICE_CORSAIR/index.html) |
-| [SIGNAL BREACH](SIGNAL_BREACH/) | Offline Three.js + Rust/Wasm | Playable tactical twin-stick shooter | Open [`SIGNAL_BREACH/index.html`](SIGNAL_BREACH/index.html) |
-| [CARTRIDGE ZERO: Seven Signals](CARTRIDGE_ZERO/) | Offline native Three.js/WebGL | Polished deterministic seven-game anthology | Open [`CARTRIDGE_ZERO/index.html`](CARTRIDGE_ZERO/index.html) |
-| [VECTOR ZERO](VECTOR_ZERO/) | Offline native Three.js/WebGL | High-visibility deterministic 6DOF shooter | Open [`VECTOR_ZERO/index.html`](VECTOR_ZERO/index.html) |
-| [BLACKSTAR AGA](BLACKSTAR_AGA/) | Offline native Three.js/WebGL | Four-mission FPS with expanded arsenal and opposition | Open [`BLACKSTAR_AGA/index.html`](BLACKSTAR_AGA/index.html) |
-| [PIXEL WARFRONT: Deterministic Command](PIXELWARFRONT/) | Offline native Three.js/WebGL | Polished deterministic RTS | Open [`PIXELWARFRONT/index.html`](PIXELWARFRONT/index.html) |
-| [SEEDSTORM: Deterministic Strike](SEEDSTORM/) | Offline native Three.js/WebGL | Polished deterministic vertical shooter | Open [`SEEDSTORM/index.html`](SEEDSTORM/index.html) |
-| [INERTIA ZERO](SUBSPACE/) | Offline native Three.js/WebGL | Near-Newtonian arena combat with layered hull skins and liveries | Open [`SUBSPACE/index.html`](SUBSPACE/index.html) |
-| [TERNARY DRIFT — Web Edition](TERNARYDRIFT/web/) | Offline Three.js / HTML / CSS / JavaScript | Playable space-trading and combat sandbox | Open [`TERNARYDRIFT/web/index.html`](TERNARYDRIFT/web/index.html) locally |
+| [SOVEREIGN LATTICE](SOVEREIGN_LATTICE/) | Offline native Three.js/WebGL | Turn-based 4X: explore, colonize, research, design ships, conquer; moddable `.TXT` data | [Play](https://qsolkcb.github.io/GAMES/SOVEREIGN_LATTICE/) · [`index.html`](SOVEREIGN_LATTICE/index.html) |
+| [LATTICE CORSAIR](LATTICE_CORSAIR/) | Offline native Three.js/WebGL | Real-time space trading and combat in SOVEREIGN LATTICE's galaxy at war; moddable `.TXT` data | [Play](https://qsolkcb.github.io/GAMES/LATTICE_CORSAIR/) · [`index.html`](LATTICE_CORSAIR/index.html) |
+| [SIGNAL BREACH](SIGNAL_BREACH/) | Offline Three.js + Rust/Wasm | Playable tactical twin-stick shooter | [Play](https://qsolkcb.github.io/GAMES/SIGNAL_BREACH/) · [`index.html`](SIGNAL_BREACH/index.html) |
+| [CARTRIDGE ZERO: Seven Signals](CARTRIDGE_ZERO/) | Offline native Three.js/WebGL | Polished deterministic seven-game anthology | [Play](https://qsolkcb.github.io/GAMES/CARTRIDGE_ZERO/) · [`index.html`](CARTRIDGE_ZERO/index.html) |
+| [VECTOR ZERO](VECTOR_ZERO/) | Offline native Three.js/WebGL | High-visibility deterministic 6DOF shooter | [Play](https://qsolkcb.github.io/GAMES/VECTOR_ZERO/) · [`index.html`](VECTOR_ZERO/index.html) |
+| [BLACKSTAR AGA](BLACKSTAR_AGA/) | Offline native Three.js/WebGL | Four-mission FPS with expanded arsenal and opposition | [Play](https://qsolkcb.github.io/GAMES/BLACKSTAR_AGA/) · [`index.html`](BLACKSTAR_AGA/index.html) |
+| [PIXEL WARFRONT: Deterministic Command](PIXELWARFRONT/) | Offline native Three.js/WebGL | Polished deterministic RTS | [Play](https://qsolkcb.github.io/GAMES/PIXELWARFRONT/) · [`index.html`](PIXELWARFRONT/index.html) |
+| [SEEDSTORM: Deterministic Strike](SEEDSTORM/) | Offline native Three.js/WebGL | Polished deterministic vertical shooter | [Play](https://qsolkcb.github.io/GAMES/SEEDSTORM/) · [`index.html`](SEEDSTORM/index.html) |
+| [INERTIA ZERO](SUBSPACE/) | Offline native Three.js/WebGL | Near-Newtonian arena combat with layered hull skins and liveries | [Play](https://qsolkcb.github.io/GAMES/SUBSPACE/) · [`index.html`](SUBSPACE/index.html) |
+| [TERNARY DRIFT — Web Edition](TERNARYDRIFT/web/) | Offline Three.js / HTML / CSS / JavaScript | Playable space-trading and combat sandbox | [Play](https://qsolkcb.github.io/GAMES/TERNARYDRIFT/web/) · [`index.html`](TERNARYDRIFT/web/index.html) |
 | [TERNARY DRIFT — Native Edition](TERNARYDRIFT/) | C99 / Win32 | Playable floppy-sized vertical slice | [Build and run `TERNARY.EXE`](TERNARYDRIFT/README.md#build) |
 
 ## Running locally
@@ -35,7 +37,7 @@ Every project is designed for local, offline play with no account or telemetry. 
 4. Use the game's start button and its displayed controls. After downloading,
    the browser games need no installation, compilation, server, or internet connection.
 
-The HTML links on GitHub display source; launch the extracted local file to play.
+For the full offline launcher, open the extracted root `index.html`. The **Play** links above launch the hosted versions.
 Three.js is included under [`vendor/three/`](vendor/three/) so play never needs a CDN.
 
 ### Ternary Drift web edition
@@ -88,6 +90,15 @@ See [the per-game audit and migration architecture](docs/NATIVE_RENDERING.md)
 for scene inventories, camera choices, validation commands and the removal test.
 SIGNAL BREACH and Ternary Drift's web edition retain their existing native Three.js
 renderers. The native Windows edition remains a separate software-rendered target.
+
+## GitHub Pages
+
+The [Pages workflow](.github/workflows/pages.yml) packages the launcher, game runtimes, data, licences and local dependencies. Pull requests check links and paths. Pushes to `main` publish the site. To preview the project subpath locally, run these commands with an empty output directory and open [the local launcher](http://127.0.0.1:8000/GAMES/).
+
+```sh
+python3 scripts/package_pages.py _site/GAMES
+python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
+```
 
 ## License
 

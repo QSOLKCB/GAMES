@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141921">
+  <title>QSOL-IMC Games · Browser Arcade</title>
+  <meta name="description" content="Play ten QSOL-IMC browser games, from six-axis space flight to real-time strategy and classic arcade challenges.">
+  <link rel="icon" href="./arcade/mark.svg">
+  <link rel="stylesheet" href="./arcade/site.css">
+  <script defer src="./arcade/site.js"></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <strong><img src="./arcade/mark.svg" width="36" height="32" alt=""> QSOL-IMC</strong>
+    <nav aria-label="Repository">
+      <a href="https://github.com/QSOLKCB/GAMES/archive/refs/heads/main.zip">Offline ZIP ↓</a>
+      <a href="https://github.com/QSOLKCB/GAMES">GitHub ↗</a>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <div class="title">
+      <h1>Games</h1>
+      <p>10 browser games <span>/</span> No install</p>
+    </div>
+    <div class="tools" hidden>
+      <div role="group" aria-label="Filter games">
+        <button aria-pressed="true">All</button>
+        <button aria-pressed="false">Action</button>
+        <button aria-pressed="false">Arcade</button>
+        <button aria-pressed="false">Flight</button>
+        <button aria-pressed="false">Strategy</button>
+      </div>
+      <button id="preview" aria-pressed="false">Gameplay previews</button>
+    </div>
+    <section aria-label="Game library" class="shelf">
+      <a class="game" href="./LATTICE_CORSAIR/index.html" data-genre="Flight">
+        <div class="cover" style="background-position:0% 0%">
+          <img src="./arcade/lattice_corsair.jpg" alt="" loading="lazy">
+        </div>
+        <div class="caption"><h2>Lattice Corsair</h2><span>Space trading</span><i aria-hidden="true"></i></div>
+      </a>
+      <a class="game" href="./BLACKSTAR_AGA/index.html" data-genre="Action">
+        <div class="cover" style="background-position:25% 0%">
+          <img src="./arcade/blackstar_aga.jpg" alt="" loading="lazy">
+        </div>
+        <div class="caption"><h2>Blackstar AGA</h2><span>First-person shooter</span><i aria-hidden="true"></i></div>
+      </a>
+      <a class="game" href="./CARTRIDGE_ZERO/index.html" data-genre="Arcade">
+        <div class="cover" style="background-position:50% 0%">
+          <img src="./arcade/cartridge_zero.jpg" alt="" loading="lazy">
+        </div>
+        <div class="caption"><h2>Cartridge Zero</h2><span>7 arcade games</span><i aria-hidden="true"></i></div>
+      </a>
+      <a class="game" href="./SOVEREIGN_LATTICE/index.html" data-genre="Strategy">
+        <div class="cover" style="background-position:75% 0%">
+          <img src="./arcade/sovereign_lattice.jpg" alt="" loading="lazy">
+        </div>
+        <div class="caption"><h2>Sovereign Lattice</h2><span>Turn-based 4X</span><i aria-hidden="true"></i></div>
+      </a>
+      <a class="game" href="./SEEDSTORM/index.html" data-genre="Arcade">
+        <div class="cover" style="background-position:100% 0%">
+          <img src="./arcade/seedstorm.jpg" alt="" loading="lazy">
+        </div>
+        <div class="caption"><h2>Seedstorm</h2><span>Vertical shooter</span><i aria-hidden="true"></i></div>
+      </a>
+      <a class="game" href="./VECTOR_ZERO/index.html" data-genre="Flight">
+        <div class="cover" style="background-position:0% 100%">
+          <img src="./arcade/vector_zero.jpg" alt="" loading="lazy">
+        </div>
+        <div class="caption"><h2>Vector Zero</h2><span>Six-axis flight</span><i aria-hidden="true"></i></div>
+      </a>
+      <a class="game" href="./PIXELWARFRONT/index.html" data-genre="Strategy">
+        <div class="cover" style="background-position:25% 100%">
+          <img src="./arcade/pixelwarfront.jpg" alt="" loading="lazy">
+        </div>
+        <div class="caption"><h2>Pixel Warfront</h2><span>Real-time strategy</span><i aria-hidden="true"></i></div>
+      </a>
+      <a class="game" href="./SUBSPACE/index.html" data-genre="Action">
+        <div class="cover" style="background-position:50% 100%">
+          <img src="./arcade/subspace.jpg" alt="" loading="lazy">
+        </div>
+        <div class="caption"><h2>Inertia Zero</h2><span>Space arena</span><i aria-hidden="true"></i></div>
+      </a>
+      <a class="game" href="./SIGNAL_BREACH/index.html" data-genre="Action">
+        <div class="cover" style="background-position:75% 100%">
+          <img src="./arcade/signal_breach.jpg" alt="" loading="lazy">
+        </div>
+        <div class="caption"><h2>Signal Breach</h2><span>Twin-stick shooter</span><i aria-hidden="true"></i></div>
+      </a>
+      <a class="game" href="./TERNARYDRIFT/web/index.html" data-genre="Flight">
+        <div class="cover" style="background-position:100% 100%">
+          <img src="./arcade/ternarydrift.jpg" alt="" loading="lazy">
+        </div>
+        <div class="caption"><h2>Ternary Drift</h2><span>Space sandbox</span><i aria-hidden="true"></i></div>
+      </a>
+    </section>
+    <footer>Best on desktop with WebGL enabled. Use your browser’s Back button to return here.</footer>
+  </main>
+</body>
+</html>
