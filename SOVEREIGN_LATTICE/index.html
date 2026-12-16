@@ -9,8 +9,9 @@
   <title>SOVEREIGN LATTICE — Offline 4X</title>
   <link rel="stylesheet" href="../shared/qsol-native.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../shared/tour.css">
 </head>
-<body>
+<body data-cabinet="SOVEREIGN_LATTICE">
   <main id="app" class="app is-title">
     <canvas id="game" tabindex="0" aria-label="Galaxy map. Click a star to inspect it; right-click to send the selected fleet."></canvas>
     <div id="labels" class="labels" aria-hidden="true"></div>
@@ -108,6 +109,7 @@
           <div><dt>Right-click / M</dt><dd>Move the selected fleet</dd></div>
           <div><dt>Drag / WASD / arrows</dt><dd>Pan</dd></div>
           <div><dt>Wheel / + −</dt><dd>Zoom</dd></div>
+          <div><dt>N</dt><dd>Next uncharted frontier</dd></div>
           <div><dt>Tab</dt><dd>Next idle fleet</dd></div>
           <div><dt>C</dt><dd>Next colony</dd></div>
           <div><dt>R / G / E / L</dt><dd>Research, designs, empires, log</dd></div>
@@ -141,6 +143,9 @@
 
   <noscript>SOVEREIGN LATTICE needs JavaScript. No network connection is required.</noscript>
   <script src="../vendor/three/three.min.js"></script>
+  <script src="../shared/arcade-kit.js"></script>
+  <script src="../shared/afterglow.js"></script>
+  <script src="../shared/tour.js"></script>
   <script src="../shared/qsol-native.js"></script>
   <script src="../shared/qsol-input.js"></script>
   <script src="../SUBSPACE/skins.js"></script>

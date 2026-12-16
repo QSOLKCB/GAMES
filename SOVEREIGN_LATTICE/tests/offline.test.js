@@ -14,7 +14,7 @@ assert.match(html, /default-src 'self'/);
 assert.doesNotMatch(`${html}\n${css}\n${app}\n${renderer}`, /https?:\/\//i, "no remote URLs in the shell");
 assert.doesNotMatch(`${html}\n${css}`, /@import\s|url\s*\(\s*['"]?\/\//i);
 const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-assert.deepEqual(scripts, ["../vendor/three/three.min.js", "../shared/qsol-native.js", "../shared/qsol-input.js", "../SUBSPACE/skins.js", "data/packed.js", "renderer.js", "core.js", "app.js"]);
+assert.deepEqual(scripts, ["../vendor/three/three.min.js", "../shared/arcade-kit.js", "../shared/afterglow.js", "../shared/tour.js", "../shared/qsol-native.js", "../shared/qsol-input.js", "../SUBSPACE/skins.js", "data/packed.js", "renderer.js", "core.js", "app.js"]);
 for (const src of scripts) assert.ok(fs.existsSync(path.join(root, src)), `missing ${src}`);
 assert.doesNotMatch(app + renderer, /getContext\s*\(\s*["']2d["']/, "no Canvas 2D gameplay");
 assert.match(renderer, /QsolNative\.Stage/);

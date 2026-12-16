@@ -1,0 +1,43 @@
+{
+  "inputs": {
+    "VANILLAJS/modules/appearance/index.js": "d81180d3420b4acd506cbc139363bfaf5ed3e30aafd3b76436417b166944b11a",
+    "VANILLAJS/modules/cuboid-stream/index.js": "e07640163f09883701532a952c8c4014c137a28d22b908698b94dae0ac9bb005",
+    "FPSJS/modules/materials/index.js": "4e2e739db2cc64ac1400905519de2610b2a0caff47000616392098c5511d0934",
+    "FOUNDRY/foundry/glb.js": "38ad1b1673a542dddfe6e574cd76a828dd410f5e33e3b80a0360ff1641165bf2"
+  },
+  "profile": "compact",
+  "receipts": {
+    "sentinel": {
+      "glb": "4a3ffb4a8a2d2f26b423e441960a35db28a57435674b44b84d10836c2c9a77da",
+      "triangles": 216,
+      "bytes": 8140
+    },
+    "wing": {
+      "glb": "7547311527f7ebd8f2fd9763d4863a8bfc68f02792841ed993aba843748486f8",
+      "triangles": 180,
+      "bytes": 6844
+    },
+    "relay": {
+      "glb": "386367c09873226cd75c1e14d20208a083d84b7d70938be47a07f9f8eca56659",
+      "triangles": 168,
+      "bytes": 6412
+    },
+    "hauler": {
+      "glb": "637884c5d9ae787c424c88e0874c79d3ee5f4b25f2b8dae48f9482f551ce0b7c",
+      "triangles": 180,
+      "bytes": 6848
+    },
+    "scout": {
+      "glb": "348fadd2938d1338ce4f1f483dbf65511b4e9c2cba888bb5653b674c734a8e52",
+      "triangles": 120,
+      "bytes": 4688
+    },
+    "drone": {
+      "glb": "81033366a3ad64434969aad2e278968098a3c63332d6f117b7be331412f3bd31",
+      "triangles": 132,
+      "bytes": 5116
+    }
+  },
+  "atlas": "4dba43df7f4c5d8e921cc637a437aa3be3eb88e02dee49473915ddcbf2840b91",
+  "kit": "8b29ef932af87aa8af8c49570c6c2e8f480be7ab9df14eaed7c7b6e992fb5a04"
+}

@@ -10,8 +10,9 @@
   <meta name="description" content="An original, offline, deterministic vertical shooter with procedural levels and exact input-log replays.">
   <link rel="stylesheet" href="../shared/qsol-native.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../shared/tour.css">
 </head>
-<body>
+<body data-cabinet="SEEDSTORM">
   <main class="shell">
     <header class="masthead">
       <div>
@@ -45,7 +46,7 @@
                 <button id="startButton" class="primary" type="button">LAUNCH FLIGHT</button>
                 <button id="introReplayButton" type="button">LOAD REPLAY</button>
               </div>
-              <p class="microcopy">Arrows / WASD move · Z / Space fire · Shift focus · X bomb · Standard gamepad supported</p>
+              <p class="microcopy">Arrows / WASD move · Z / Space fire · T auto-fire · Shift focus · X bomb · Standard gamepad supported</p>
             </div>
           </div>
 
@@ -131,6 +132,9 @@
   </dialog>
 
   <script src="../vendor/three/three.min.js"></script>
+  <script src="../shared/arcade-kit.js"></script>
+  <script src="../shared/afterglow.js"></script>
+  <script src="../shared/tour.js"></script>
   <script src="../shared/qsol-native.js"></script>
   <script src="../shared/qsol-input.js"></script>
   <script src="renderer.js"></script>

@@ -481,6 +481,7 @@
       }
     }
     core.step(state, word);
+    if (mode === "live") window.Tour?.track(state.coresCollected, state.stats.kills, state.stats.sectors);
     handleEvents(state.events);
     if (mode === "replay" && (state.gameOver || state.victory)) updateTelemetry(true);
     if (flash > 0) flash -= 1;

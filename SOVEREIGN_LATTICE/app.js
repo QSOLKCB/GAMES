@@ -686,6 +686,18 @@
     else if (key === "-" || key === "_") zoomAt(viewSize().width / 2, viewSize().height / 2, 1 / 1.15);
     else if (key === "m") { if (selectedFleet()?.owner === ME) session.moveMode = !session.moveMode; else toast("Select one of your fleets first."); }
     else if (key === "tab") { event.preventDefault(); cycleIdle(event.shiftKey ? -1 : 1); }
+    else if (key === "n" && !event.repeat) {
+      const known = state.empires[ME].known, frontier = new Set();
+      for (const [a,b] of state.galaxy.lanes) {
+        if (known[a] && !known[b]) frontier.add(b);
+        if (known[b] && !known[a]) frontier.add(a);
+      }
+      if (!frontier.size) { toast("No uncharted neighbours."); return; }
+      const ids = [...frontier].sort((a,b)=>a-b);
+      const id = ids[(ids.indexOf(session.selection.system)+1)%ids.length];
+      selectSystem(id);
+      focusSystem(id);
+    }
     else if (key === "c") cycleColony();
     else if (key === "f" && session.selection.system != null) focusSystem(session.selection.system);
     else if (key === "r") session.tab = "research";
@@ -825,6 +837,11 @@
   // ---------------------------------------------------------------------
   // Main loop.
   // ---------------------------------------------------------------------
+  // Reserve the actual height of the controls when the top row wraps.
+  if (window.ResizeObserver) new ResizeObserver(() => {
+    ui.panel.style.setProperty("--controls-height",(ui.topbar.offsetHeight + 8)+"px");
+  }).observe(ui.topbar);
+  let thisTourState, thisTourEpoch;
   function frame(time) {
     // Schedule first: an exception in one frame must never stop the loop.
     requestAnimationFrame(frame);
@@ -847,6 +864,13 @@
     }
     if (session.toastTimer > 0) { session.toastTimer -= dt; if (session.toastTimer <= 0) ui.toast.classList.remove("show"); }
     const { width, height } = viewSize();
+    if (state && (thisTourState !== state || thisTourEpoch !== state.version)) {
+      thisTourState = state;
+      thisTourEpoch = state.version;
+      const me = state.empires[ME];
+      window.Tour?.track(me.known.filter(Boolean).length, Object.values(me.tech).reduce((a,b)=>a+b,0),
+        state.colonies.filter(c=>c.owner===ME).length);
+    }
     presentation.render({
       state, player: ME, camera: session.camera, width, height, selection: session.selection, hover: session.hover,
       moveMode: session.moveMode, preview: session.preview, pulses: session.pulses, cursor: session.cursor,
@@ -873,6 +897,7 @@
     if (Number.isInteger(saved.empire) && data.empires[saved.empire]) session.empireChoice = saved.empire;
     for (const [el, value] of [[ui.size, saved.size], [ui.rivals, saved.rivals], [ui.turns, saved.turns]]) if (value && [...el.options].some((o) => o.value === value)) el.value = value;
     if (typeof saved.seed === "string" && saved.seed) ui.seed.value = saved.seed;
+    if (window.Tour?.daily) ui.seed.value=window.Tour.daily;
     showTitle();
     requestAnimationFrame(frame);
   }

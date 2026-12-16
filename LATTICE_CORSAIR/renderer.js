@@ -69,6 +69,8 @@
       s.flat("bodies", "sphere", 0, 0, -30, L.star.radius, L.star.radius, 20, L.star.color, 0, "glow");
       s.flat("bodies", "sphere", 0, 0, -31, L.star.radius * 1.8, L.star.radius * 1.8, 1, shade(L.star.color, 0.22), 0, "glow");
       for (const p of L.planets) {
+        s.halo(p.x,p.y,-36,p.radius*1.8,p.color);
+        s.item("bands","ring",p.x,-p.y,-25,p.radius*1.4,p.radius*1.4,3,p.color,1.27,.2,.35,"glow");
         // Thin orbit: line segments (the shared torus thickens with radius).
         const r = Math.hypot(p.x, p.y), n = 72;
         for (let i = 0; i < n; i += 2) {
@@ -81,6 +83,13 @@
       for (const st of L.stations) {
         const color = view.factionColor(st);
         const spin = reduced ? 0 : time * 0.4;
+        s.halo(st.x,st.y,-5,110,color);
+        s.stamp("docks","relay",st.x,st.y,19,1.85,spin,["#d9ecf0",color,"#122331","#ffda84"]);
+        for (let i=0;i<8;i++) {
+          const a=spin+i*Math.PI/4,x=st.x+42*Math.cos(a),y=st.y+42*Math.sin(a);
+          s.flat("docks","bevel",x,y,7,14,19,12,"#598196",a);
+          s.flat("docks","box",x,y,14,4,14,2,i%2?color:"#f8ce7d",a,"glow");
+        }
         s.flat("stations", "ring", st.x, st.y, 4, 38, 38, 6, color, spin, "glow");
         s.flat("stations", "box", st.x, st.y, 6, 26, 26, 18, shade(color, 0.5), spin);
         s.flat("stations", "box", st.x, st.y, 8, 50, 6, 6, shade(color, 0.7), -spin * 0.7);
@@ -88,6 +97,11 @@
       }
       // Jump gates.
       for (const g of L.gates) {
+        s.halo(g.x,g.y,6,88,"#35cbd0");
+        for(let i=0;i<6;i++){
+          const a=i*Math.PI/3+(reduced?0:time*.23);
+          s.flat("gates","diamond",g.x+53*Math.cos(a),g.y+53*Math.sin(a),8,5,9,4,"#80ffe5",a,"glow");
+        }
         const pulse = reduced ? 1 : 1 + Math.sin(time * 2 + g.to) * 0.06;
         s.ring("gates", g.x, g.y, 4, 64 * pulse, view.routeGate === g.to ? "#e8bd68" : "#5fb8a8");
         s.ring("gates", g.x, g.y, 5, 50, "#2c5a54");
@@ -121,6 +135,8 @@
       }
       // Target bracket and off-screen indicators.
       const p = w.player, target = p.target != null ? w.ships.find((x) => x.id === p.target && x.alive) : null;
+      s.halo(p.x,p.y,1,47,"#44d4ef");
+      root.Afterglow.pointer(s,p.x,p.y,45,view.waypoint,52,"#ffd570");
       if (target) s.ring("ui", target.x, target.y, 40, target.stats.radius + 12 + (reduced ? 0 : Math.sin(time * 6) * 2), view.hostile(target) ? "#ff7a66" : "#9bddd1");
       const margin = 40 / cam.zoom;
       for (const ship of w.ships) {

@@ -61,7 +61,7 @@
   let replay = null;
   let replayCursor = null;
   let mode = "standby";
-  let paused = false;
+  let paused = false, autoFire = false;
   let heldInput = 0;
   let padInput = 0;
   let bombQueued = false;
@@ -194,6 +194,7 @@
     replay = null;
     replayCursor = null;
     mode = "live";
+    autoFire = false;
     paused = false;
     heldInput = 0;
     resetGamepad();
@@ -266,6 +267,7 @@
   function togglePause() {
     if (!state || state.gameOver) return;
     paused = !paused;
+    autoFire = false;
     accumulator = 0;
     resetGamepad();
     ui.pause.textContent = paused ? "RESUME" : "PAUSE";
@@ -323,7 +325,7 @@
   }
 
   function readLiveInput() {
-    let mask = heldInput | padInput;
+    let mask = heldInput | padInput | (autoFire ? core.INPUT.FIRE : 0);
     if (pointerActive && pointerTarget && state) {
       mask |= core.INPUT.FIRE;
       const px = state.player.x / core.SCALE;
@@ -417,6 +419,7 @@
       }
     }
     core.step(state, input);
+    if (mode === "live") window.Tour?.track(state.stats.kills, state.stats.grazes, state.stats.levelsCleared);
     processCoreEvents();
     return true;
   }
@@ -453,7 +456,7 @@
       heldInput: heldInput | padInput,
       effects: visualEffects,
       enemyHitUntil,
-      paused,
+      autoFire: mode === "live" && autoFire, paused,
       flash: visualFlash,
       shake,
     });
@@ -510,6 +513,10 @@
 
   document.addEventListener("keydown", (event) => {
     if (isInteractiveTarget(event.target)) return;
+    if (event.code === "KeyT" && !event.repeat && mode === "live" && state && !paused) {
+      autoFire = !autoFire;
+      return;
+    }
     if (event.code === "KeyP" || event.code === "Escape") {
       if (ui.dialog.open) return;
       event.preventDefault();

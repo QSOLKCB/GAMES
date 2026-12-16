@@ -21,6 +21,7 @@ jobs:
           prefix: BLACKSTAR_AGA
       - run: npx --prefix BLACKSTAR_AGA playwright install --with-deps chromium
       - run: node tests/native-renderers.static.js
+      - run: node tests/afterglow.test.js
       - name: Shared standard-gamepad reader
         run: node tests/qsol-input.test.js
       - name: Real WebGL scene, framebuffer, resize, motion, context and lifecycle checks

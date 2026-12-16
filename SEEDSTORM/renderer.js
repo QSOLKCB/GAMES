@@ -130,6 +130,12 @@
         const phase = Math.floor(scroll / 72) + row,
           hash = Math.imul(phase + state.seed, 2654435761) >>> 0;
         for (const side of [-1, 1]) {
+          const rail = side<0 ? 82 : c.WIDTH-82;
+          s.flat("slipway","bevel",rail,y,-38,22,70,9,"#295062");
+          s.flat("slipway","box",rail,y,-32,2,67,1,"#4b899b",0,"glow");
+          for(let i=-1;i<=1;i++)
+            s.flat("slipway","box",rail+side*13,y+i*9,-25,13,3,2,i?"#37717b":"#f6b362",side*.56,"glow");
+          s.halo(rail+side*13,y,-20,28,"#ef7933");
           const width = 28 + (hash % 47),
             x = side < 0 ? width / 2 - 8 : c.WIDTH - width / 2 + 8;
           s.flat("terrain", "bevel", x, y, -35, width, 69, 28, palette.deep);
@@ -334,6 +340,7 @@
           3,
         );
       for (const e of state.enemyBullets) {
+        if (!e.grazed) s.halo(e.x/scale,e.y/scale,19,16,"#ff3a18");
         const r = Math.max(2.5, (e.radius / scale) * 0.72);
         s.flat(
           "enemy-projectiles",
@@ -392,8 +399,14 @@
         );
       }
       if (p.invulnerable > 0) s.ring("indicators", x, y, 20, 22, "#9ec5be");
-      if (ui.heldInput & c.INPUT.FOCUS)
-        s.ring("indicators", x, y, 29, 10, "#e9e3d5");
+      s.stamp("player","wing",x,y,28,1.18,0,["#ecfcff","#26a2b9","#243b50","#5afffa"]);
+      for(const dx of [-10,10]) s.halo(x+dx,y+16,26,32,"#30dcff");
+      if (ui.heldInput & c.INPUT.FOCUS || root.Tour?.enabled) {
+        const r = p.radius/scale;
+        s.flat("indicators","sphere",x,y,42,r,r,1,"#ffffff",0,"glow");
+        s.ring("indicators",x,y,43,r+1,"#0a1720");
+        if (ui.heldInput & c.INPUT.FOCUS) s.ring("indicators",x,y,39,r+16,"#7bffe5");
+      }
       if (state.bombPulse > 0)
         s.ring(
           "effects",
@@ -409,7 +422,7 @@
         state.levelTick >= state.blueprint.bossTick - 180 &&
         state.levelTick < state.blueprint.bossTick;
       s.text(
-        `LV ${state.level} // ${state.blueprint.biome.name}${warning ? "\nCOMMAND SIGNATURE DETECTED" : ""}`,
+        `LV ${state.level} // ${state.blueprint.biome.name}${ui.autoFire?" // AUTO":""}${warning ? "\nCOMMAND SIGNATURE DETECTED" : ""}`,
       );
       s.finish();
     }

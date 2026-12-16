@@ -65,6 +65,7 @@
           roughness: 0.85,
         }),
       );
+      root.Afterglow.plate(this.mine.material,this.stage.atlas,2,true);
       this.mine.name = "mine-surfaces";
       this.mine.userData.ownedGeometry = true;
       this.edges = new T.LineSegments(
@@ -103,6 +104,23 @@
         .add(s.camera.position);
       s.camera.lookAt(this.target);
       s.camera.updateMatrixWorld();
+      const bearing=root.Tour.enabled ? root.CircuitRoute.mine(this,state,c) : "";
+      for(const cell of state.blueprint.cells) {
+        const center=c.cellCenter(cell);
+        if(Math.hypot(center.x-p.x,center.y-p.y,center.z-p.z)>fp*21)continue;
+        for (const [dx,dy,dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]) {
+          if(c.isOpenCell(state.blueprint,cell.x+dx,cell.y+dy,cell.z+dz))continue;
+          const x=center.x/fp+dx*2.96, y=center.y/fp+dy*2.96, z=center.z/fp+dz*2.96;
+          const tint=(cell.x+cell.z)%2?"#f78952":"#61eaff";
+          for(const side of [-1,1]){
+            s.item("mine-lights","box",x,y+(dy?0:side*2.48),z+(dy?side*2.48:0),
+              dx?.045:4,dy?.045:.09,dx?4:.045,tint,0,0,0,"glow");
+          }
+          s.item("vents","ring",x,y,z,.78,.78,1,tint,dy*Math.PI/2,dx*Math.PI/2,0,"glow");
+          for(let v=-2;v<=2;v++) s.item("vents","box",x,y+(dy?0:v*.21),z+(dy?v*.21:0),
+            dx?.06:1.1,dy?.06:.065,dx?1.1:.06,"#49687a");
+        }
+      }
       let targetLock = null;
       s.scene.background.set(ui.palette.fog);
       s.scene.fog.color.set(ui.palette.fog);
@@ -113,6 +131,8 @@
           x = e.x / fp,
           y = e.y / fp,
           z = e.z / fp;
+        s.stamp("drones","drone",x,y,z,r*.105,Math.atan2(p.x/fp-x,p.z/fp-z),
+          ["#a54941","#c88754","#18293e","#ff9257"],true);
         this.projected.set(x, y, z).project(s.camera);
         if (
           this.projected.z > -1 &&
@@ -256,7 +276,7 @@
         mesh.setMatrixAt(batch.used - 1, this.stage.scratch.matrix);
       }
       s.text(
-        `${targetLock ? "FIRE SOLUTION // " + c.ENEMY_TYPES[targetLock.kind].name + " " + targetLock.health + "\n" : ""}MINE ${state.sector} // CORES ${state.coresCollected}/${state.coresRequired} // SCORE ${state.score}\nSHIELD ${p.shield}  ENERGY ${p.energy}  MISSILES ${p.missiles}  HOSTILES ${state.enemies.length}${ui.notice ? "\n" + ui.notice : ""}`,
+        `${targetLock ? "FIRE SOLUTION // " + c.ENEMY_TYPES[targetLock.kind].name + " " + targetLock.health + "\n" : ""}MINE ${state.sector} // CORES ${state.coresCollected}/${state.coresRequired} // SCORE ${state.score}\nSHIELD ${p.shield}  ENERGY ${p.energy}  MISSILES ${p.missiles}  HOSTILES ${state.enemies.length}${bearing ? "  /  "+(open?"GATE ":"CORE ")+bearing : ""}${ui.notice ? "\n" + ui.notice : ""}`,
       );
       if (ui.automap) {
         const current = c.worldCell(p),

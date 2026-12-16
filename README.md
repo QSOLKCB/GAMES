@@ -2,7 +2,7 @@
 
 [**Play all ten browser games on GitHub Pages →**](https://qsolkcb.github.io/GAMES/)
 
-Choose a game and use its start button. For the best experience use a desktop browser with WebGL enabled. Use Back to return to the collection. The Windows edition of Ternary Drift remains a separate native build.
+Choose a game and use its start button. For the best experience use a desktop browser with WebGL enabled. Use **‹ Arcade** to return to the collection. The Windows edition of Ternary Drift remains a separate native build.
 
 Every project is designed for local, offline play with no account or telemetry. Runtime and build requirements are documented per project.
 
@@ -21,6 +21,33 @@ Every project is designed for local, offline play with no account or telemetry. 
 | [INERTIA ZERO](SUBSPACE/) | Offline native Three.js/WebGL | Near-Newtonian arena combat with layered hull skins and liveries | [Play](https://qsolkcb.github.io/GAMES/SUBSPACE/) · [`index.html`](SUBSPACE/index.html) |
 | [TERNARY DRIFT — Web Edition](TERNARYDRIFT/web/) | Offline Three.js / HTML / CSS / JavaScript | Playable space-trading and combat sandbox | [Play](https://qsolkcb.github.io/GAMES/TERNARYDRIFT/web/) · [`index.html`](TERNARYDRIFT/web/index.html) |
 | [TERNARY DRIFT — Native Edition](TERNARYDRIFT/) | C99 / Win32 | Playable floppy-sized vertical slice | [Build and run `TERNARY.EXE`](TERNARYDRIFT/README.md#build) |
+
+## Arcade Afterglow
+
+Pick **Daily seed** in the arcade to fill each new game's editable seed with the same UTC date. Share the resulting game link and match the difficulty, game mode and other setup choices to compare runs. The normal launch buttons still work without a daily seed.
+
+Earn **three stars per title**. Click the gold challenge to cycle through the goals. A goal can be completed while another is displayed. Counts come from a single run or career, and completed stars stay earned. The five input-replay games only award stars during live play. Use **Guide** to toggle navigation and coaching cues. Fullscreen appears when the browser supports it.
+
+Stars and guide preferences use local browser storage. They stay separate from game saves and replay files. If storage is blocked, stars last only while the game page stays open. Some browsers also isolate local files from one another. Use the same Pages origin or local server for a shared total across all ten games.
+
+| Game | What to try |
+|---|---|
+| Blackstar AGA | Follow cyan floor arrows and the map route to the cipher, guards or exit. Open doors as you reach them. |
+| Vector Zero | Follow the diamond trail. The HUD calls out vertical turns and changes target after the last core. |
+| Cartridge Zero | Check the launch angle and return path in Prism Break. **T** toggles auto-fire in all seven programs. |
+| Seedstorm | Hold **Shift** to compare the hitbox and graze radius. **T** toggles auto-fire. Pausing clears it. |
+| Pixel Warfront | **H** sends idle drones to nearby flux, **Q** selects combat units. Watch the wave timer. |
+| Inertia Zero | Hold **B** to turn and brake. A red ring predicts contact within 0.8 seconds of coasting. |
+| Lattice Corsair | **N** selects the nearest station, cycles the others, then restores route guidance. **J** engages autopilot. |
+| Sovereign Lattice | Follow the gold survey markers. **N** cycles uncharted neighbours without issuing orders. |
+| Signal Breach | Follow the gold bearing to the nearest unsecured relay, then extraction. Watch the outer capture meter. |
+| Ternary Drift Web | Select cargo to compare the current buy price with the next system's sale quote. Prices can change during flight. |
+
+### Art and verification
+
+The games load the checked-in [model and texture data](shared/arcade-kit.js) and [shared material code](shared/afterglow.js) locally. The models use VANILLAJS cuboids, the atlas comes from FPSJS and FOUNDRY checks each triangulated model against the compact profile. The budget applies to individual models, not whole levels or frame rates.
+
+Run `bun tests/afterglow.test.js` to check asset hashes, route finding, challenge persistence and blocked storage. For optional regeneration, place the three [pinned source checkouts](shared/NOTICE.md) alongside GAMES and run `bun scripts/forge.mjs`. Add `--check` to compare the outputs and [build receipt](docs/forge.json) without writing files.
 
 ## Running locally
 

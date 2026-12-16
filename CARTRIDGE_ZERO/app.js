@@ -74,7 +74,7 @@
   let replay = null;
   let replayCursor = null;
   let mode = "standby";
-  let paused = false;
+  let paused = false, autoFire = false;
   let accumulator = 0;
   let previousTime = 0;
   let lastTelemetryTick = -1;
@@ -188,6 +188,7 @@
   }
 
   function releaseInput() {
+    autoFire = false;
     keys.clear();
     touchActions.clear();
     document.querySelectorAll("[data-action].active").forEach((button) => button.classList.remove("active"));
@@ -240,7 +241,9 @@
     if (active("right", ["ArrowRight", "KeyD"])) word |= core.INPUT.RIGHT;
     if (active("up", ["ArrowUp", "KeyW"])) word |= core.INPUT.UP;
     if (active("down", ["ArrowDown", "KeyS"])) word |= core.INPUT.DOWN;
-    if (active("fire", ["Space", "KeyZ"])) word |= core.INPUT.FIRE;
+    // A new serve needs a rising edge, even after losing a ball.
+    const repeat = autoFire && (state.gameId !== "prism-break" || state.tick%6===0);
+    if (repeat || active("fire", ["Space", "KeyZ"])) word |= core.INPUT.FIRE;
     if (active("second", ["KeyX", "ShiftLeft", "ShiftRight"])) word |= core.INPUT.SECOND;
     return word | gamepadWord();
   }
@@ -279,6 +282,7 @@
     const replayEnded = mode === "replay" && replayCursor && replayCursor.tick >= replay.ticks;
     if (liveRunEnded || replayEnded) return;
     paused = Boolean(value);
+    autoFire = false;
     releaseInput();
     pauseButton.textContent = paused ? "RESUME" : "PAUSE";
     if (paused) showMessage("CONSOLE HOLD", "PAUSED", "The canonical clock is frozen between ticks.", "RESUME", () => setPaused(false));
@@ -293,6 +297,7 @@
     replay = replayObject || null;
     replayCursor = replay ? core.createReplayCursor(replay) : null;
     recorder = mode === "live" ? core.createRecorder(selectedGameId, state.seed, state.difficulty) : null;
+    autoFire = false;
     paused = false;
     accumulator = 0;
     previousTime = performance.now();
@@ -385,6 +390,7 @@
       }
     }
     core.step(state, word);
+    if (mode === "live") window.Tour?.track(state.score, state.score, state.score);
     processEvents(state.events);
     if (noticeTicks > 0) {
       noticeTicks -= 1;
@@ -394,7 +400,7 @@
   }
 
   function render() {
-    presentation.render(state, { palette: PALETTES[state ? state.gameId : selectedGameId], monochrome, paused });
+    presentation.render(state, { palette: PALETTES[state ? state.gameId : selectedGameId], monochrome, autoFire, paused });
   }
 
   function updateTelemetry(force) {
@@ -504,6 +510,10 @@
   window.addEventListener("keydown", (event) => {
     if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLSelectElement || event.target instanceof HTMLButtonElement) return;
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].includes(event.code)) event.preventDefault();
+    if (event.code === "KeyT" && !event.repeat && mode === "live" && state && !paused) {
+      autoFire = !autoFire;
+      return;
+    }
     if (event.code === "KeyP" && !event.repeat) { setPaused(!paused); return; }
     if (event.code === "Escape" && replayDialog.open) replayDialog.close();
     keys.add(event.code);

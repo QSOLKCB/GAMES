@@ -43,6 +43,15 @@
     group.add(new THREE.Mesh(shape, new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: .3, roughness: .55, metalness: .35, side: THREE.DoubleSide })));
     const engine = new THREE.Mesh(new THREE.ConeGeometry(4.5, 15, 5), new THREE.MeshBasicMaterial({ color: 0x62e9dd, transparent: true, opacity: .74 }));
     engine.rotation.z = Math.PI / 2; engine.position.x = -17; engine.name = "engine"; group.add(engine);
+    for (const side of [-1,1]) {
+      const pod=new THREE.Mesh(new THREE.BoxGeometry(13,4,3),
+        new THREE.MeshStandardMaterial({color:0xb5cfe2,emissive:color,emissiveIntensity:.18}));
+      pod.position.set(-5,2,side*7); group.add(pod);
+      const tip=new THREE.Mesh(new THREE.BoxGeometry(3,3,2),new THREE.MeshBasicMaterial({color}));
+      tip.position.set(-11,3,side*7); group.add(tip);
+    }
+    const canopy=new THREE.Mesh(new THREE.OctahedronGeometry(4),new THREE.MeshStandardMaterial({color:0x1c3162,metalness:.65}));
+    canopy.scale.x=2.25; canopy.position.set(3,2,0); group.add(canopy);
     group.scale.setScalar(scale);
     return group;
   }
@@ -56,7 +65,9 @@
     renderer.toneMappingExposure = 1.18;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x010305);
-    scene.fog = new THREE.FogExp2(0x010305, .00145);
+    scene.fog = new THREE.FogExp2(0x010305, .00071);
+    window.Afterglow.sky(scene);
+    const compass=window.Afterglow.compass(scene);
     const camera = new THREE.PerspectiveCamera(48, 16 / 9, 1, 2200);
     camera.position.set(0, 325, 250);
     scene.add(new THREE.HemisphereLight(0x82e9df, 0x071013, 1.75));
@@ -88,7 +99,23 @@
     const gateInner = new THREE.Mesh(new THREE.RingGeometry(7, 31, 38), new THREE.MeshBasicMaterial({ color: 0x293077, side: THREE.DoubleSide, transparent: true, opacity: .28 }));
     gateInner.rotation.x = -Math.PI / 2; gate.add(gateInner); scene.add(gate);
     const player = makeShip(0x62e9dd, 1); scene.add(player);
-    return { renderer, scene, camera, station, stationCore, gate, gateRing, player, enemies: new Map(), shots: new Map(), salvage: new Map() };
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4;
+      const arm=new THREE.Group(); arm.rotation.y=a; station.add(arm);
+      const boom=new THREE.Mesh(new THREE.BoxGeometry(34,4,5),
+        new THREE.MeshStandardMaterial({color:0x387487,metalness:.5}));
+      boom.position.x=26; arm.add(boom);
+      const panel=new THREE.Mesh(new THREE.BoxGeometry(13,7,20),
+        new THREE.MeshStandardMaterial({color:0x4967bf,emissive:0x182158}));
+      panel.position.x=44; arm.add(panel);
+      const light=new THREE.Mesh(new THREE.BoxGeometry(2,8,14),
+        new THREE.MeshBasicMaterial({color:i%2?0xffc869:0x70f5ed}));
+      light.position.x=50; arm.add(light);
+      const tooth=new THREE.Mesh(new THREE.OctahedronGeometry(6),
+        new THREE.MeshStandardMaterial({color:0xddddff,emissive:0x472094}));
+      tooth.position.set(36*Math.cos(a),2,36*Math.sin(a)); gate.add(tooth);
+    }
+    return { compass, renderer, scene, camera, station, stationCore, gate, gateRing, player, enemies: new Map(), shots: new Map(), salvage: new Map() };
   }
 
   const view = createRenderer();
@@ -119,7 +146,7 @@
     }
     for (const [id, object] of map) {
       if (active.has(id)) continue;
-      view.scene.remove(object); map.delete(id);
+      window.Afterglow.release(object); map.delete(id);
     }
   }
 
@@ -137,6 +164,10 @@
     const engine = view.player.getObjectByName("engine");
     if (engine) engine.scale.y = 1 + Math.min(2.2, Math.hypot(player.vx, player.vy) / 1200) + Math.sin(time * .016) * .12;
     view.player.visible = !player.docked;
+    const target=state.mission && player.cargo[state.mission.commodity]<state.mission.quantity
+      ? system.station : system.gate;
+    view.compass(player.x/core.FP,player.y/core.FP,player.docked?player.x/core.FP:target.x/core.FP,
+      player.docked?player.y/core.FP:target.y/core.FP);
     worldPosition(view.station, system.station, 2); view.station.rotation.y = time * .00038; view.stationCore.rotation.y = -time * .00055;
     worldPosition(view.gate, system.gate, 1); view.gate.rotation.y = Math.sin(time * .00035) * .18; view.gateRing.rotation.z = time * .00052;
     syncCollection(view.enemies, state.enemies,
@@ -203,6 +234,8 @@
   }
 
   function handleEvents() {
+    window.Tour?.track(core.cargoUsed(state.player), Number(state.player.system!==0),
+      Number(state.events.some(e=>e.type===core.EVENTS.MISSION_COMPLETED)));
     for (const event of state.events) {
       soundFor(event);
       const message = eventMessage(event);
@@ -216,6 +249,16 @@
     const system = state.systems[player.system];
     const market = system.market;
     const prices = core.COMMODITIES.map((_, index) => core.marketPrice(state, player.system, index, true));
+    const tip = document.querySelector("#tradeSignal");
+    if (tip) {
+      tip.hidden = !window.Tour?.enabled;
+      if (!tip.hidden) {
+        const next = (player.system+1)%state.systems.length, item = state.selectedCommodity;
+        const sale = core.marketPrice(state,next,item,false), margin = sale-prices[item];
+        const note = `Next stop · ${state.systems[next].name} buys ${core.COMMODITIES[item]} for ${sale} (${margin>=0?"+":""}${margin} per unit now)`;
+        if (tip.textContent!==note) tip.textContent=note;
+      }
+    }
     // The dock is a live region. Keep its DOM stable between visible changes,
     // including production and reputation-driven prices that change without input.
     const snapshot = JSON.stringify([player.system, system.name, market.faction,

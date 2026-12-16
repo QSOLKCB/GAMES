@@ -130,7 +130,20 @@
               1.008,
               palette.wall[3],
             );
+            const tint=door ? (cell==="K"?"#ff9a35":"#48feda") : (x+y)%4===0?"#ffa054":"#59b8ff";
+            if(door || (x*7+y)%3===0) {
+              s.item("wall-trim","box",x+.5,.81,y+.5,1.013,.025,1.013,tint,0,0,0,"glow");
+              for(const edge of [.09,.91]) {
+                s.item("wall-trim","box",x+edge,.49,y+.5,.055,.58,1.016,"#213045");
+                s.item("wall-trim","box",x+.5,.49,y+edge,1.016,.58,.055,"#213045");
+              }
+            }
           } else {
+            s.item("ceiling","box",x+.5,1.086,y+.5,1,.06,1,"#233149");
+            if((x+y)%3===0) {
+              s.item("ceiling","box",x+.5,1.026,y+.5,.62,.035,.25,"#122337");
+              s.item("ceiling","box",x+.5,1.003,y+.5,.52,.015,.12,"#b5f5ff",0,0,0,"glow");
+            }
             // Ceiling ribs give real perspective and depth without obscuring the playfield.
             s.item(
               "ceiling",
@@ -158,73 +171,14 @@
           trooper: "#9b6542",
         };
         const color = e.pain > 0 ? "#f4d8a1" : colors[e.kind] || "#677c6e";
-        if (e.kind === "drone") {
-          s.item("enemies", "sphere", x, 0.55, z, 0.21, 0.12, 0.21, color);
-          s.item("enemies", "box", x, 0.55, z, 0.62, 0.05, 0.06, "#344c49");
-        } else {
-          s.item(
-            "enemies",
-            "box",
-            x,
-            0.39,
-            z,
-            0.32 * heavy,
-            0.36 * heavy,
-            0.22,
-            color,
-          );
-          s.item(
-            "enemies",
-            "sphere",
-            x,
-            0.65,
-            z,
-            0.14 * heavy,
-            0.16,
-            0.13,
-            "#47554b",
-          );
-          for (const side of [-1, 1]) {
-            s.item(
-              "enemies",
-              "box",
-              x + side * 0.12 * heavy,
-              0.12,
-              z,
-              0.1,
-              0.24,
-              0.13,
-              "#29352f",
-            );
-            s.item(
-              "enemies",
-              "cylinder",
-              x + side * 0.25 * heavy,
-              0.4,
-              z,
-              0.065,
-              0.31,
-              0.065,
-              color,
-            );
-          }
-        }
-        // Red eye and muzzle are actual world objects with wall depth occlusion.
-        s.item(
-          "enemies",
-          "sphere",
-          x,
-          0.62,
-          z,
-          0.06,
-          0.035,
-          0.15,
-          "#db7151",
-          0,
-          0,
-          0,
-          "glow",
-        );
+        const tilt = Math.atan2(p.x/c.FP-x, p.y/c.FP-z);
+        const drone = e.kind === "drone";
+        const y = drone ? .55 : .45;
+        const shell = e.pain > 0 ? "#fff4cf" : color;
+        s.stamp("enemies",drone ? "drone" : "sentinel",x,y,z,
+          drone ? .023 : .032*Math.min(1.18,heavy),tilt,[shell,"#a8bfd3","#232842","#ff493d"],true);
+        s.item("enemies","sphere",x,y,z,.085,.085,.085,shell);
+        s.item("shadows","cylinder",x,.002,z,.24*heavy,.008,.17,"#081223",0,tilt,0,"glow");
         if (e.muzzle > 0)
           s.item(
             "effects",
@@ -355,7 +309,13 @@
         .clone()
         .addScaledVector(forward, 0.34)
         .addScaledVector(right, 0.1);
-      gun.y -= 0.15;
+      gun.y -= 0.12;
+      for(const side of [-1,1]) {
+        s.item("player","box",gun.x+right.x*side*.036,gun.y+.04,gun.z+right.z*side*.036,
+          .012,.021,.14,"#173044",0,Math.PI/2-angle);
+        s.item("player","box",gun.x+right.x*side*.036,gun.y+.053,gun.z+right.z*side*.036,
+          .005,.005,.095,"#58efec",0,Math.PI/2-angle,0,"glow");
+      }
       s.item(
         "player",
         "bevel",
@@ -427,9 +387,10 @@
           0,
           "glow",
         );
+      const route = root.Tour.enabled ? root.CircuitRoute.corridor(this,state,c) : "";
       const weapon = c.WEAPONS[p.weapon];
       s.text(
-        `VITAL ${p.health}  ARMOR ${p.armor}  ${weapon.name} ${weapon.ammo ? p[weapon.ammo] : "∞"}  SCORE ${state.score}\nKEYS ${p.keys}  ARCHIVES ${state.stats.archives}${ui.notice ? " // " + ui.notice : ""}`,
+        `VITAL ${p.health}  ARMOR ${p.armor}  ${weapon.name} ${weapon.ammo ? p[weapon.ammo] : "∞"}  SCORE ${state.score}\nKEYS ${p.keys}  ARCHIVES ${state.stats.archives}${route ? "  /  "+route : ""}${ui.notice ? " // " + ui.notice : ""}`,
       );
       if (ui.automap) {
         const w = state.blueprint.width,
@@ -442,6 +403,7 @@
               markup += `<rect x="${x}" y="${y}" width=".9" height=".9" fill="#687c6c"/>`;
         for (const e of state.enemies)
           markup += `<circle cx="${e.x / c.FP}" cy="${e.y / c.FP}" r=".18" fill="#d96f52"/>`;
+        if (route && this.route.length) markup += `<polyline fill="none" stroke="#4de8d3" stroke-width=".1" points="${this.route.map(o=>(o.x+.5)+","+(o.y+.5)).join(" ")}"/>`;
         const exit = state.blueprint.exit,
           px = p.x / c.FP,
           py = p.y / c.FP,

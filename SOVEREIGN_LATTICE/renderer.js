@@ -83,6 +83,11 @@
       const selectedFleet = view.selection?.fleet != null ? state.fleets.find((f) => f.id === view.selection.fleet) : null;
       for (const [a, b] of g.lanes) {
         const A = g.systems[a], B = g.systems[b], explored = known[a] || known[b];
+        if (root.Tour?.enabled && Boolean(known[a])!==Boolean(known[b])) {
+          const [from,to]=known[a]?[A,B]:[B,A];
+          const f=view.reducedMotion ? .7:.3+((t*.22+a)%1)*.45;
+          s.flat("survey","diamond",from.x+(to.x-from.x)*f,from.y+(to.y-from.y)*f,-10,3,3,2,"#eac17f",0,"glow");
+        }
         s.line("lanes", A.x, A.y, B.x, B.y, -20, explored ? "#24484a" : "#152628", 1.6 / cam.zoom + 0.6);
       }
       const drawPath = (fleet, color) => {
@@ -110,6 +115,17 @@
       // Stars and system markers.
       for (const sys of g.systems) {
         const k = known[sys.id];
+        if (k) {
+          s.halo(sys.x,sys.y,-9,55,sys.starColor);
+          s.flat("nuclei","sphere",sys.x,sys.y,6,3.6,3.6,1,"#fff9e4",0,"glow");
+          if (owners.has(sys.id)) {
+            const color=state.empires[owners.get(sys.id)].color;
+            for (let i=0;i<3;i++) {
+              const a=i*2*Math.PI/3+(view.reducedMotion?0:t*.35);
+              s.flat("satellites","box",sys.x+18*Math.cos(a),sys.y+18*Math.sin(a),4,3,6,2,color,a,"glow");
+            }
+          }
+        }
         const pulse = view.reducedMotion ? 1 : 1 + Math.sin(t * 2 + sys.id) * 0.08;
         s.flat("stars", "sphere", sys.x, sys.y, 0, (k ? 7 : 4.5) * pulse, (k ? 7 : 4.5) * pulse, 4, k ? sys.starColor : UNKNOWN_STAR, 0, "glow");
         if (k) s.flat("stars", "sphere", sys.x, sys.y, 1, 13, 13, 1, shade(sys.starColor, 0.22), 0, "glow");

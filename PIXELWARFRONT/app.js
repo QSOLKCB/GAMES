@@ -398,6 +398,7 @@
       }
     }
     core.step(state, commands);
+    if (mode === "live") window.Tour?.track(state.stats.resourcesMined, state.stats.structuresBuilt, state.stats.missionsCleared);
     cleanSelection();
     processCoreEvents();
     return true;
@@ -601,6 +602,32 @@
       event.preventDefault(); togglePause(); return;
     }
     if (!state || mode === "replay" || state.missionWon || state.gameOver) return;
+    if (event.code === "KeyQ" && !event.repeat) {
+      selectedIds.clear();
+      for (const u of state.units)
+        if (!u.dead && u.team === core.PLAYER && u.kind !== "drone") selectedIds.add(u.id);
+      setCommandMode("move");
+      setStatus(selectedIds.size + " combat units selected.");
+      return;
+    }
+    if (event.code === "KeyH" && !event.repeat && !paused) {
+      const orders = new Map();
+      for (const u of state.units) {
+        if (u.dead || u.team !== core.PLAYER || u.kind !== "drone" || u.order !== "idle") continue;
+        let best = Infinity, nearest;
+        for (const r of state.resources) {
+          if (r.dead || r.amount <= 0) continue;
+          const distance = (r.x-u.x)**2 + (r.y-u.y)**2;
+          if (distance < best) { best = distance; nearest = r.id; }
+        }
+        if (nearest == null) continue;
+        if (!orders.has(nearest)) orders.set(nearest, []);
+        orders.get(nearest).push(u.id);
+      }
+      for (const [target,ids] of orders) queueCommand({ t:"gather", ids, target });
+      setStatus(orders.size ? "Idle drones assigned to nearby flux." : "No idle drones with available flux.");
+      return;
+    }
     if (event.code === "KeyM") { event.preventDefault(); setCommandMode("move"); }
     else if (event.code === "KeyA") { event.preventDefault(); setCommandMode("attack"); }
     else if (event.code === "KeyG") { event.preventDefault(); setCommandMode("gather"); }

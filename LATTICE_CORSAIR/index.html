@@ -9,8 +9,9 @@
   <title>LATTICE CORSAIR — Offline Space Captain</title>
   <link rel="stylesheet" href="../shared/qsol-native.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../shared/tour.css">
 </head>
-<body>
+<body data-cabinet="LATTICE_CORSAIR">
   <main id="app" class="app is-title">
     <canvas id="game" tabindex="0" aria-label="Flight view. W thrust, A and D turn, Space fire, E dock or jump."></canvas>
 
@@ -123,6 +124,7 @@
           <div><dt>Space</dt><dd>Fire</dd></div>
           <div><dt>F</dt><dd>Missile (needs a target)</dd></div>
           <div><dt>Shift</dt><dd>Afterburner</dd></div>
+          <div><dt>N</dt><dd>Nearest port / cycle ports / restore route</dd></div>
           <div><dt>E</dt><dd>Dock / jump (slow down)</dd></div>
           <div><dt>Tab / R</dt><dd>Cycle target / nearest hostile</dd></div>
           <div><dt>J</dt><dd>Autopilot to route or target</dd></div>
@@ -161,6 +163,9 @@
 
   <noscript>LATTICE CORSAIR needs JavaScript. No network connection is required.</noscript>
   <script src="../vendor/three/three.min.js"></script>
+  <script src="../shared/arcade-kit.js"></script>
+  <script src="../shared/afterglow.js"></script>
+  <script src="../shared/tour.js"></script>
   <script src="../shared/qsol-native.js"></script>
   <script src="../shared/qsol-input.js"></script>
   <script src="../SUBSPACE/skins.js"></script>
