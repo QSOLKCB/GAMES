@@ -166,8 +166,29 @@
     for (const name of ["health", "armor", "dash"]) { ui[name].textContent = Math.round(p[name]); meters[name].style.width = `${p[name] / p[`max${name[0].toUpperCase()}${name.slice(1)}`] * 100}%`; }
     meters.heat.style.width = `${p.heat}%`; ui.weapon.textContent = core.WEAPONS[p.weapon].name; ui.score.textContent = String(state.score).padStart(6, "0"); ui.enemy.textContent = String(state.enemies.length).padStart(2, "0");
     if (state.tick % 15 === 0) ui.digest.textContent = core.stateDigest(state);
-    relayReadout.textContent = "";
-    for (const relay of state.arena.relays) { const row = document.createElement("div"); row.className = `relay${relay.captured ? " done" : ""}`; row.innerHTML = `<span>R${relay.id}</span><i><b style="width:${relay.captured ? 100 : relay.progress / 1.8}%"></b></i><strong>${relay.captured ? "OK" : Math.round(relay.progress / 1.8)}</strong>`; relayReadout.append(row); }
+    // Keep the relay meters mounted and update widths like the other HUD bars.
+    const relays = state.arena.relays;
+    if (relayReadout.children.length !== relays.length) {
+      relayReadout.textContent = "";
+      for (let i = 0; i < relays.length; i++) {
+        const row = document.createElement("div");
+        const meter = document.createElement("i");
+        meter.append(document.createElement("b"));
+        row.append(document.createElement("span"));
+        row.append(meter);
+        row.append(document.createElement("strong"));
+        relayReadout.append(row);
+      }
+    }
+    relays.forEach((relay, index) => {
+      const row = relayReadout.children[index];
+      const [label, meter, value] = row.children;
+      const percent = relay.captured ? 100 : relay.progress / 1.8;
+      row.className = relay.captured ? "relay done" : "relay";
+      label.textContent = `R${relay.id}`;
+      meter.children[0].style.width = `${percent}%`;
+      value.textContent = relay.captured ? "OK" : Math.round(percent);
+    });
     const remaining = state.arena.relays.filter((relay) => !relay.captured).length;
     ui.objectiveTitle.textContent = remaining ? `CAPTURE ${remaining} RELAY${remaining === 1 ? "" : "S"}` : "EXTRACT EAST";
     ui.objectiveDetail.textContent = remaining ? "Hold each uplink when its perimeter is clear." : "Extraction aperture online at the east marker.";

@@ -55,7 +55,7 @@ async function boot() {
   }, { filename: "SIGNAL_BREACH/app.js" });
   await elements.get("startButton").dispatch("click");
   function advance(count = 1) { for (let i = 0; i < count; i += 1) { time += 20; frame(time); } }
-  return { canvas: elements.get("game"), window, inputs, state, advance };
+  return { canvas: elements.get("game"), relayReadout: elements.get("relayReadout"), window, inputs, state, advance };
 }
 
 for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
@@ -84,4 +84,16 @@ for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
 test("canvas touch gestures remain under game control", () => {
   const css = fs.readFileSync(path.join(__dirname, "../style.css"), "utf8");
   assert.match(css, /#game\s*\{[^}]*touch-action\s*:\s*none\s*[;}]/);
+});
+
+test("relay meters update existing DOM bars without inline style markup", async () => {
+  const game = await boot();
+  const row = game.relayReadout.children[0];
+  const bar = row.children[1].children[0];
+  assert.equal(bar.style.width, "0%");
+  game.state.arena.relays[0].captured = true;
+  game.advance();
+  assert.equal(game.relayReadout.children[0], row);
+  assert.equal(bar.style.width, "100%");
+  assert.equal(row.children[2].textContent, "OK");
 });
