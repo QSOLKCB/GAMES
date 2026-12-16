@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 400" preserveAspectRatio="none">
+<defs>
+  <pattern id="stars" width="105" height="67" patternUnits="userSpaceOnUse" fill="#fffad8">
+    <circle cx="12" cy="21" r="1.5"/><circle cx="69" cy="54" r="1"/><circle cx="92" cy="14" r="1"/>
+    <path d="M45 7l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/>
+  </pattern>
+  <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke="#111529" opacity=".25" d="M0 0h4"/></pattern>
+  <pattern id="tiles" width="40" height="40" patternUnits="userSpaceOnUse"><path fill="none" stroke="#fbffd7" opacity=".3" d="M0 40V0h40"/></pattern>
+  <g id="jet" stroke="#131832" stroke-width="3" stroke-linejoin="round">
+    <path fill="#ff7445" d="M-5-12L-75 40l8 6 55-16H12l55 16 8-6L5-12Z"/>
+    <path fill="#fff2ca" d="M0-69L-17 7l4 35h26l4-35Z"/>
+    <path fill="#95bcc5" stroke="none" d="M0-60V40h11l4-32Z"/>
+    <path fill="#132c49" d="M0-29l-8 25 8 5 8-5z"/>
+    <path fill="#ffd48a" d="M-30 4h11v44h-11zM19 4h11v44H19z"/>
+    <path fill="#7efff5" stroke="none" d="M-28 49h7l-4 31zm49 0h7l-3 31zM-9 44H9L0 89z"/>
+  </g>
+  <g id="orb">
+    <circle r="61" fill="#ffad4b"/>
+    <path fill="#fb5951" d="M-61 0h122l-2 12H-59zm3 19H58l-5 11H-53zm10 18h96l-9 10h-78zm19 16h58a61 61 0 0 1-58 0"/>
+  </g>
+  <g id="gate" fill="none" stroke-width="4"><path d="M-46-80h92l46 80-46 80h-92l-46-80Z"/></g>
+  <g id="ship"><path fill="#132038" d="M0-52L31 33 0 21-31 33Z"/><path fill="#ffefd2" d="M0-39L23 25 0 13-23 25Z"/><path fill="#ff6338" d="M0-39V13l23 12Z"/></g>
+</defs>
+<!-- Lattice Corsair -->
+<svg width="320" height="200">
+  <path fill="#192944" d="M0 0h320v200H0z"/><path fill="url(#stars)" d="M0 0h320v200H0z"/>
+  <use xlink:href="#orb" transform="translate(241 49) scale(1.32)"/>
+  <path stroke="#41ddea" stroke-width="4" d="M-10 140L188 69M0 197l189-89M98 213l79-85"/>
+  <use xlink:href="#jet" transform="translate(155 103) rotate(64) scale(1.26)"/>
+</svg>
+<!-- Blackstar AGA -->
+<svg x="320" width="320" height="200">
+  <path fill="#fc5335" d="M0 0h320v200H0z"/>
+  <circle cx="160" cy="98" r="87" fill="#ffb343"/>
+  <path fill="#532438" d="M0 30h22v48h20V55h12v68h20v77H0zM320 12h-23v80h-17V52h-14v66h-32v82h86z"/>
+  <path fill="#191929" d="M35 200l15-35 53-22-12-69 30-46h78l30 46-12 69 53 22 15 35z"/>
+  <path fill="#9b3036" d="M97 76l29-42h68l28 42-37-19h-50zM97 97l18 13 13 36-25-15zm126 0-18 13-13 36 25-15z"/>
+  <path fill="#ffe2a2" d="M101 82h118l-27 18h-64z"/>
+  <path stroke="#f04832" stroke-width="6" d="M138 123v23m15-28v36m14-36v36m15-31v23M0 90h320"/>
+</svg>
+<!-- Cartridge Zero -->
+<svg x="640" width="320" height="200">
+  <path fill="#2c1c49" d="M0 0h320v200H0z"/><path fill="url(#stars)" d="M0 0h320v200H0z"/>
+  <g transform="rotate(-14 160 100)">
+    <path stroke="#f96662" stroke-width="19" d="M-40 60h400"/><path stroke="#ffa52e" stroke-width="19" d="M-40 81h400"/>
+    <path stroke="#ffdf8b" stroke-width="19" d="M-40 102h400"/><path stroke="#5cdebb" stroke-width="19" d="M-40 123h400"/>
+    <path stroke="#5085ee" stroke-width="19" d="M-40 144h400"/>
+    <rect x="91" y="34" width="138" height="142" rx="9" fill="#161729" stroke="#161729" stroke-width="9"/>
+    <rect x="91" y="28" width="138" height="138" rx="8" fill="#ffe8bf"/>
+    <rect x="102" y="40" width="116" height="90" rx="4" fill="#3c235a"/>
+    <path fill="#ff866a" d="M121 59h13v12h52V59h13v38h-13v12h-13V97h-26v12h-13V97h-13Z"/>
+    <path stroke="#17172d" stroke-width="10" d="M139 84h10m22 0h10M108 147h104"/>
+  </g>
+</svg>
+<!-- Sovereign Lattice -->
+<svg x="960" width="320" height="200">
+  <path fill="#12383e" d="M0 0h320v200H0z"/><path fill="url(#stars)" d="M0 0h320v200H0z"/>
+  <g stroke="#71e6b7" fill="none">
+    <use xlink:href="#gate" transform="translate(160 100) scale(1.45)"/>
+    <use xlink:href="#gate" transform="translate(160 100)"/>
+    <path d="M0 41l68 59-55 95m55-95h184l52-85M114 20l92 160m0-160-92 160m138-80 68 46"/>
+  </g>
+  <circle cx="160" cy="100" r="60" fill="#0d252e" stroke="#ffc85d" stroke-width="3"/>
+  <path fill="#ffca5c" d="M113 78l31 18 16-43 16 43 31-18-17 44h-60zm19 51h56v8h-56z"/>
+  <path stroke="#e7ffda" stroke-width="12" stroke-linecap="round" d="M68 100h.1M252 100h.1M114 20h.1M206 20h.1M114 180h.1M206 180h.1"/>
+</svg>
+<!-- Seedstorm -->
+<svg x="1280" width="320" height="200">
+  <path fill="#156ca0" d="M0 0h320v200H0z"/>
+  <path fill="#48becf" d="M0 22h42v15h19v23h30v14H0zm215 97h39v-19h38V69h28v77H215zM0 182h50v-16h30v34H0z"/>
+  <path stroke="#ffee88" stroke-width="4" stroke-dasharray="13 12" d="M134 0v98m52-98v98M40 95v76m220-174v84"/>
+  <use xlink:href="#jet" transform="translate(160 112) scale(1.1)"/>
+  <use xlink:href="#ship" transform="translate(52 45) rotate(180) scale(.6)"/>
+  <use xlink:href="#ship" transform="translate(270 120) rotate(180) scale(.65)"/>
+</svg>
+<!-- Vector Zero -->
+<svg y="200" width="320" height="200">
+  <path fill="#291945" d="M0 0h320v200H0z"/>
+  <g transform="translate(160 100) rotate(-16)">
+    <path stroke="#8345ac" stroke-width="2" d="M-200 0h400M-120-208l240 416m-240 0 240-416"/>
+    <use xlink:href="#gate" stroke="#f457ba" transform="scale(1.6)"/>
+    <use xlink:href="#gate" stroke="#ff9178" transform="scale(1.12)"/>
+    <use xlink:href="#gate" stroke="#65f4ff" transform="scale(.74)"/>
+    <path fill="#fffcd3" d="M0-41l32 41L0 41-32 0Z"/><path fill="#40cbd7" d="M0-41l32 41L0 41z"/><path fill="#7e72fa" d="M0 41l32-41H-32z"/>
+  </g>
+</svg>
+<!-- Pixel Warfront -->
+<svg x="320" y="200" width="320" height="200">
+  <path fill="#d5aa58" d="M0 0h320v200H0z"/>
+  <path fill="#8d813e" d="M0 42h54V20h64V0h202v29h-88v28h-66v27H81v36H0zM320 88h-31v34h-36v38h-41v40h108z"/>
+  <path fill="url(#tiles)" d="M0 0h320v200H0z"/>
+  <path fill="#212636" d="M73 187v-64h23V92h36v-42h10V20h13v30h13v42h39v31h25v64z"/>
+  <path fill="#fbf1bd" d="M110 105h38v18h-38zm54 0h28v18h-28zm-76 32h126v12H88z"/>
+  <path fill="#f54a36" d="M148 17h71l-17 16 17 14h-71zM133 142h35v45h-35z"/>
+</svg>
+<!-- Inertia Zero -->
+<svg x="640" y="200" width="320" height="200">
+  <path fill="#191d3c" d="M0 0h320v200H0z"/><path fill="url(#stars)" d="M0 0h320v200H0z"/>
+  <g fill="none" stroke="#3d8fa7" transform="translate(160 100)"><circle r="82"/><circle r="69"/><circle r="124"/>
+    <path stroke="#77ffec" stroke-width="6" d="M0-98v30M-98 0h30m68 98V68M98 0H68"/>
+  </g>
+  <path fill="#4ee5fa" d="M0 180l145-78-24 28L0 198z"/>
+  <use xlink:href="#ship" transform="translate(160 100) rotate(57) scale(1.4)"/>
+  <use xlink:href="#ship" transform="translate(262 40) rotate(-116) scale(.49)"/>
+  <use xlink:href="#ship" transform="translate(66 36) rotate(146) scale(.42)"/>
+</svg>
+<!-- Signal Breach -->
+<svg x="960" y="200" width="320" height="200">
+  <path fill="#154c49" d="M0 0h320v200H0z"/><path fill="url(#tiles)" d="M0 0h320v200H0z"/>
+  <path fill="#081c2d" d="M0 15h71v30h29v22H0zM219 0h101v54h-60V28h-41zM0 162h39v-41h40v79H0zm222-29h39v-30h59v97h-98z"/>
+  <g transform="translate(160 100)" stroke="#85ffbf" fill="none" stroke-width="4">
+    <circle r="60"/><path d="M0-80v44m0 72v44m-80-80h44m72 0h44"/>
+    <path d="M-40 0h12l9-17L-5 31 8-37l11 53 8-16h17" stroke="#ffcb52" stroke-width="6"/>
+  </g>
+  <path stroke="#ff5454" stroke-width="12" d="M31 39h12M281 26h12M21 182h12M247 156h12"/>
+</svg>
+<!-- Ternary Drift -->
+<svg x="1280" y="200" width="320" height="200">
+  <path fill="#513566" d="M0 0h320v200H0z"/><path fill="url(#stars)" d="M0 0h320v200H0z"/>
+  <circle cx="69" cy="29" r="18" fill="#f9d58b"/><circle cx="282" cy="78" r="8" fill="#fd908e"/>
+  <g transform="translate(160 98) rotate(-21)">
+    <ellipse rx="146" ry="29" stroke="#ffe5b0" fill="none" stroke-width="9"/>
+    <use xlink:href="#orb" transform="scale(1.18)"/>
+    <path d="M-146 0a146 29 0 0 0 292 0" stroke="#ffe5b0" fill="none" stroke-width="9"/>
+  </g>
+  <use xlink:href="#ship" transform="translate(251 139) rotate(34) scale(.78)"/>
+</svg>
+<path fill="url(#lines)" d="M0 0h1600v400H0z"/>
+</svg>
