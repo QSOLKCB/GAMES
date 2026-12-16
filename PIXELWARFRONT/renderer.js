@@ -31,6 +31,11 @@
         for (let col = 0; col < c.GRID_COLUMNS; col++) {
           const tile = state.blueprint.terrain[row * c.GRID_COLUMNS + col],
             size = c.CELL_SIZE;
+          if ((col+row*3)%5===0) {
+            const x=col*size,y=row*size+12;
+            s.flat("studs","box",x,y,-5,7,1,1,"#52747c",0,"glow");
+            s.flat("studs","box",x,y,-5,1,7,1,"#52747c",0,"glow");
+          }
           s.flat(
             "terrain",
             "box",
@@ -51,6 +56,7 @@
         }
       for (const e of state.resources)
         if (e.amount > 0) {
+          s.halo(e.x/scale,e.y/scale,0,54,"#37ffce");
           const ratio = e.amount / e.maxAmount;
           for (let i = 0; i < 6; i++) {
             const a = i * 2.399 + e.phase,
@@ -96,6 +102,13 @@
               : 1;
         s.flat("buildings", "bevel", x, y, 0, r * 1.8, r * 1.8, 5, color.dark);
         const h = 8 + progress * 22;
+        const led=e.team===c.PLAYER?"#62faff":"#ff5934";
+        if (e.kind==="hq" || e.kind==="relay")
+          s.stamp("antenna","relay",x,y,h+5,r*.059*progress+.08,0,[color.body,color.edge,color.dark,led]);
+        for (const side of [-1,1]) {
+          s.flat("pads","box",x+side*r,y,3,2,1.35*r,3,led,0,"glow");
+          s.halo(x+side*r,y,4,r,led);
+        }
         s.flat(
           "shadows",
           "box",
@@ -230,6 +243,8 @@
           y = e.y / scale,
           r = e.radius / scale,
           color = colors(e);
+        if (root.Tour?.enabled && e.team===c.PLAYER && e.kind==="drone" && e.order==="idle")
+          s.ring("idle",x,y,15,r+4,"#ffcd60");
         const target = [...state.units, ...state.buildings].find(
           (t) => t.id === e.targetId,
         );
@@ -251,7 +266,13 @@
           0,
           "glow",
         );
+        const stripe = e.team===c.PLAYER?"#49efef":"#ff916b";
+        if (e.kind==="drone")
+          s.stamp("units","hauler",x,y,14,r*.078,a,[color.body,color.edge,color.dark,e.carry?p.mineral:stripe]);
+        else if (e.kind!=="ranger")
+          s.stamp("units","scout",x,y,14,r*.075,a,[color.body,color.edge,color.dark,stripe]);
         if (e.kind === "ranger") {
+          s.flat("units","box",x,y,17,3,6,1,stripe,a,"glow");
           s.flat("units", "dart", x, y, 7, 9, 12, 14, color.body, a);
           s.flat("units", "diamond", x, y, 13, 2, 6, 3, color.glow, a);
         } else if (e.kind === "drone") {
@@ -351,7 +372,7 @@
           s.line("selection", x1, y1, x2, y2, 0, "#9fc4c9", 1);
       }
       s.text(
-        `MISSION ${state.level} // ${state.blueprint.biome.name} // ${state.blueprint.signature}`,
+        `MISSION ${state.level} // ${state.blueprint.biome.name} // ${state.blueprint.signature}${root.Tour?.enabled ? " // WAVE IN "+Math.max(0,Math.ceil((state.nextEnemyWave-state.levelTick)/c.TICK_RATE))+"s" : ""}`,
       );
       s.finish();
     }

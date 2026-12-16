@@ -81,6 +81,7 @@
       });
       this.glow = new T.MeshBasicMaterial({ toneMapped: false });
       this.wire = new T.MeshBasicMaterial({ wireframe: true });
+      root.Afterglow.install(this);
       this.ownedNodes = [];
       this.flashLayer = document.createElement("div");
       this.flashLayer.className = "native-flash";
@@ -164,7 +165,7 @@
       let batch = this.batches.get(key);
       if (!batch) {
         const material =
-          style === "glow"
+          style === "aura" ? this.haloInk : style === "glow"
             ? this.glow
             : style === "wire"
               ? this.wire
@@ -281,6 +282,7 @@
               ? 1
               : Math.max(0.75, eventRadius / 24),
           r = (major ? 65 : 24 * scale) * (1 - life) + 3 * scale;
+        this.halo(e.x,e.y,19,r*1.8,"#ff853b");
         this.ring("effects", e.x, e.y, 25, r, "#d89459");
         if (!this.reducedMotion)
           for (let i = 0; i < 10; i++) {
@@ -396,6 +398,10 @@
         if (b.mesh.instanceColor) b.mesh.instanceColor.needsUpdate = true;
       }
       this.resize();
+      if (this.lamp) this.lamp.position.copy(this.camera.position);
+      if (this.sky && !this.reducedMotion) {
+        this.sky.material.uniforms.shift.value.set(this.camera.left*.00002, this.camera.top*.00002);
+      }
       this.renderer.render(this.scene, this.camera);
     }
     dispose() {
@@ -407,6 +413,8 @@
       this.canvas.removeEventListener("webglcontextrestored", this.onRestored);
       for (const b of this.batches.values()) b.mesh.dispose();
       for (const g of this.geometries.values()) g.dispose();
+      this.haloInk.dispose();
+      this.atlas?.dispose();
       this.material.dispose();
       this.glow.dispose();
       this.wire.dispose();

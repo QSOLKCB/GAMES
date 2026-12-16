@@ -8,8 +8,9 @@
   <title>CARTRIDGE ZERO — Seven Deterministic Signals</title>
   <link rel="stylesheet" href="../shared/qsol-native.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../shared/tour.css">
 </head>
-<body>
+<body data-cabinet="CARTRIDGE_ZERO">
   <main class="console" aria-label="Cartridge Zero browser console">
     <header class="console-header">
       <div>
@@ -67,7 +68,7 @@
                 <option value="2">Nightmare · hostile</option>
               </select>
             </label>
-            <button id="startButton" class="start-button" type="button">Engage selected signal</button>
+            <button id="startButton" disabled class="start-button" type="button">Engage selected signal</button>
           </div>
         </section>
 
@@ -124,7 +125,7 @@
     </section>
 
     <footer class="console-footer">
-      <p>Keyboard: arrows or WASD · Space/Z fire · X secondary · P pause</p>
+      <p>Keyboard: arrows or WASD · Space/Z fire · T auto-fire · X secondary · P pause</p>
           <p>Gamepad: d-pad or stick · A/RT fire · B/X/LT secondary · Start pause</p>
       <p>Offline deterministic entertainment system · no network · no telemetry</p>
     </footer>
@@ -147,6 +148,9 @@
   </dialog>
 
   <script src="../vendor/three/three.min.js"></script>
+  <script src="../shared/arcade-kit.js"></script>
+  <script src="../shared/afterglow.js"></script>
+  <script src="../shared/tour.js"></script>
   <script src="../shared/qsol-native.js"></script>
   <script src="../shared/qsol-input.js"></script>
   <script src="renderer.js"></script>

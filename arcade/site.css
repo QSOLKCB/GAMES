@@ -53,3 +53,5 @@ footer {margin:36px 0 24px;border-top:1px solid #bcbab0;padding-top:16px;color:#
   .tools {margin-bottom:14px}
 }
 @media(max-width:380px){button {padding:9px 6px} h2 {font-size:.92rem} strong img {width:26px}}
+.stars {position:absolute;bottom:0;right:0;padding:4px 8px;background:#080e17ed;color:#ffda74;letter-spacing:2px;font:bold 15px/1 system-ui,sans-serif;border-top-left-radius:6px}
+#daily {margin-left:auto;border:1px solid currentColor}

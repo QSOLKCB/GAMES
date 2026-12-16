@@ -13,6 +13,16 @@ const core = require("../core.js");
     args: ["--no-sandbox", "--disable-setuid-sandbox", "--enable-unsafe-swiftshader"],
   });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+  // Screenshots and software WebGL must not extend the recorded input stream.
+  // Keep every frame delta inside the game's eight-tick catch-up budget.
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  async function advance(ms) {
+    while (ms > 0) {
+      const chunk = Math.min(100,ms);
+      await page.clock.fastForward(chunk);
+      ms -= chunk;
+    }
+  }
   const errors = [];
   const requests = [];
   page.on("console", (message) => { if (message.type() === "error") errors.push(`console: ${message.text()}`); });
@@ -21,6 +31,7 @@ const core = require("../core.js");
 
   const url = process.env.GAMES_TEST_ORIGIN ? `${process.env.GAMES_TEST_ORIGIN}/BLACKSTAR_AGA/index.html` : pathToFileURL(path.join(__dirname, "..", "index.html")).href;
   await page.goto(url, { waitUntil: "load" });
+  await page.clock.pauseAt(new Date("2026-01-01T01:00:00Z"));
   assert.equal(await page.title(), "BLACKSTAR AGA — The Lost Amiga FPS");
   assert.equal(await page.locator("#bootLayer").isVisible(), true);
   assert.equal(await page.locator("#startButton").isEnabled(), true);
@@ -30,6 +41,7 @@ const core = require("../core.js");
   await page.selectOption("#difficultySelect", "0");
   await page.click("#startButton");
   await page.locator("#bootLayer").waitFor({ state: "hidden" });
+  await advance(150);
   await page.waitForFunction(() => window.blackstarAGA && window.blackstarAGA.state && window.blackstarAGA.state.tick > 5);
   assert.equal(await page.locator("#modeReadout").innerText(), "LIVE INPUT");
   assert.match(await page.locator("#seedReadout").innerText(), /^[0-9A-F]{8}$/);
@@ -38,19 +50,21 @@ const core = require("../core.js");
   const automap = page.locator(".native-map");
   assert.equal(await automap.isVisible(), false);
   await page.keyboard.down("Tab");
+  await advance(40);
   await automap.waitFor({ state: "visible" });
   assert.notEqual(await automap.evaluate((element) => getComputedStyle(element).display), "none");
   assert.equal(await automap.locator('[data-marker="exit"]').count(), 1);
   assert.equal(await automap.locator('[data-marker="heading"]').count(), 1);
   await page.keyboard.up("Tab");
+  await advance(40);
   await automap.waitFor({ state: "hidden" });
 
   const before = await page.evaluate(() => ({ tick: blackstarAGA.state.tick, x: blackstarAGA.state.player.x }));
   await page.keyboard.down("KeyW");
-  await page.waitForTimeout(260);
+  await advance(260);
   await page.keyboard.up("KeyW");
   await page.keyboard.down("Space");
-  await page.waitForTimeout(180);
+  await advance(180);
   await page.keyboard.up("Space");
   const after = await page.evaluate(() => ({
     tick: blackstarAGA.state.tick,
@@ -83,7 +97,7 @@ const core = require("../core.js");
   assert.equal(await page.locator("#messageLayer").isVisible(), true);
   assert.equal(await page.locator("#modeReadout").innerText(), "PAUSED");
   const pausedTick = await page.evaluate(() => blackstarAGA.state.tick);
-  await page.waitForTimeout(150);
+  await advance(150);
   assert.equal(await page.evaluate(() => blackstarAGA.state.tick), pausedTick);
   await page.click("#messageButton");
   await page.locator("#messageLayer").waitFor({ state: "hidden" });
@@ -94,11 +108,15 @@ const core = require("../core.js");
   const code = await page.locator("#replayText").inputValue();
   assert.match(code, /^BSA2\.[0-9A-F]{8}\.[A-Za-z0-9_-]+$/);
   const decoded = core.decodeReplay(code);
-  assert.ok(decoded.ticks > 0);
+  assert.ok(decoded.ticks >= 35);
+  const liveDigest = await page.evaluate(() => blackstarAGA.digest());
   assert.match(await page.locator("#replayMeta").innerText(), /ticks/);
   await page.click("#watchReplayButton");
   await page.waitForFunction(() => window.blackstarAGA.mode === "replay");
   await page.waitForFunction(() => /REPLAY/.test(document.querySelector("#modeReadout").textContent));
+  await advance(Math.ceil(decoded.ticks * 1000 / core.TICK_RATE)+100);
+  assert.equal(await page.evaluate(() => blackstarAGA.replayTick),decoded.ticks);
+  assert.equal(await page.evaluate(() => blackstarAGA.digest()),liveDigest);
   await page.waitForFunction(() => document.querySelector("#messageTitle").textContent === "RECEIPT COMPLETE", null, { timeout: 10000 });
   assert.equal(await page.locator("#messageLayer").isVisible(), true);
   assert.match(await page.locator("#modeReadout").innerText(), /^REPLAY COMPLETE \d+\/\d+$/);
@@ -118,8 +136,10 @@ const core = require("../core.js");
     enemy.active = true;
     enemy.cooldown = 0;
   }, terminalReplay);
+  await advance(100);
   await page.waitForFunction(() => blackstarAGA.state.gameOver);
   assert.equal(await page.evaluate(() => blackstarAGA.paused), false, "terminal replay must continue while ledger input remains");
+  await advance(Math.ceil(terminalReplay.ticks * 1000 / core.TICK_RATE));
   await page.waitForFunction((expectedTicks) => (
     blackstarAGA.replayTick === expectedTicks &&
     !document.querySelector("#messageLayer").hidden &&
@@ -131,6 +151,7 @@ const core = require("../core.js");
   assert.equal(await page.locator("#digestReadout").innerText(), await page.evaluate(() => blackstarAGA.digest()));
 
   await page.click("#messageButton");
+  await advance(100);
   await page.waitForFunction(() => blackstarAGA.mode === "live" && blackstarAGA.state.tick > 0);
   await page.evaluate(() => {
     const liveState = blackstarAGA.state;
@@ -141,6 +162,7 @@ const core = require("../core.js");
     enemy.active = true;
     enemy.cooldown = 0;
   });
+  await advance(100);
   await page.waitForFunction(() => blackstarAGA.state.gameOver && blackstarAGA.paused);
   assert.equal(await page.locator("#modeReadout").innerText(), "GAME OVER");
   assert.equal(await page.locator("#tickReadout").innerText(), String(await page.evaluate(() => blackstarAGA.state.tick)));

@@ -8,8 +8,9 @@
   <title>SIGNAL BREACH — Tactical Twin-Stick Assault</title>
   <meta name="description" content="A deterministic offline tactical twin-stick shooter powered by Three.js and a Rust/WebAssembly arena sampler.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../shared/tour.css">
 </head>
-<body>
+<body data-cabinet="SIGNAL_BREACH">
   <main class="console">
     <header>
       <div><p>QSOL // BLACK CHANNEL OPERATIONS</p><h1>SIGNAL <span>BREACH</span></h1></div>
@@ -48,7 +49,7 @@
           <p class="brief">Breach a procedurally sampled communications yard. Read the lanes, use hard cover, clear relay perimeters, and extract before the response closes.</p>
           <label for="seedInput">OPERATION SEED</label>
           <input id="seedInput" value="NIGHT-CIRCUIT-7" maxlength="64" autocomplete="off" spellcheck="false">
-          <button id="startButton" class="primary" type="button">DEPLOY OPERATOR</button>
+          <button id="startButton" disabled class="primary" type="button">DEPLOY OPERATOR</button>
           <small>WASD move · Mouse aim/fire · Space dash · Q/E weapons · Dual-stick gamepad supported</small>
         </div>
       </section>
@@ -68,6 +69,9 @@
     </footer>
   </main>
   <script src="../vendor/three/three.min.js"></script>
+  <script src="../shared/arcade-kit.js"></script>
+  <script src="../shared/afterglow.js"></script>
+  <script src="../shared/tour.js"></script>
   <script src="../vendor/galaxy-sampler/galaxy-wasm.js"></script>
   <script src="core.js"></script>
   <script src="sampler.js"></script>

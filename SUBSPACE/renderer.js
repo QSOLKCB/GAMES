@@ -119,6 +119,14 @@
       for (const e of arena.obstacles) {
         if (e.type === "circle") {
           const crystal = e.kind === "crystal";
+          if (crystal) {
+            s.halo(e.x,e.y,-6,e.r*2,"#3cefc8");
+            for(let i=0;i<6;i++){
+              const a=e.phase+i*Math.PI/3;
+              s.flat("facets","diamond",e.x+.58*e.r*Math.cos(a),e.y+.58*e.r*Math.sin(a),
+                e.r*.34,e.r*.15,e.r*.3,e.r*.44,i%2?"#8eead9":"#218686",a);
+            }
+          }
           s.item(
             "obstacles",
             crystal ? "diamond" : "rock",
@@ -156,12 +164,34 @@
             30,
             e.kind === "citadel" ? "#344c49" : "#253f42",
           );
+          for (const x of [e.x+6,e.x+e.w-6]) for (const y of [e.y+7,e.y+e.h-7]){
+            s.flat("beacons","box",x,y,5,5,7,2,"#ffbc67",0,"glow");
+            s.halo(x,y,7,26,"#ff8430");
+          }
           s.line("obstacle-seams", e.x, e.y, e.x + e.w, e.y, 4, "#a18c59", 2);
         }
       }
       const objective = arena.objective,
         status = game.objectiveState;
+      const player=game.player;
+      if (player?.alive) {
+        s.halo(player.x,player.y,-1,player.config.radius*3.6,"#409cff");
+        if (status) root.Afterglow.pointer(s,player.x,player.y,35,objective,player.config.radius+40,"#ffd679");
+        if(root.Tour?.enabled) {
+          // First contact if the pilot coasts for the next 0.8 seconds.
+          for(let i=1;i<=16;i++) {
+            const x=player.x+player.vx*i*.05,y=player.y+player.vy*i*.05,r=player.config.radius;
+            if (x<r || x>arena.width-r || y<r || y>arena.height-r || arena.obstacles.some(o=>
+              o.type==="circle" ? Math.hypot(x-o.x,y-o.y)<r+o.r :
+              Math.hypot(x-c.clamp(x,o.x,o.x+o.w),y-c.clamp(y,o.y,o.y+o.h))<r)) {
+              s.ring("danger",x,y,45,r,"#ff7150");
+              break;
+            }
+          }
+        }
+      }
       if (status) {
+        s.halo(objective.x,objective.y,-9,objective.radius*1.4,status.contested?"#ff4214":"#ffbc4b");
         const color =
           status.contested || status.flash > 0 ? "#d36f62" : "#b5a473";
         s.ring(

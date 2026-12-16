@@ -21,7 +21,7 @@
   <main class="wrap">
     <div class="title">
       <h1>Games</h1>
-      <p>10 browser games <span>/</span> No install</p>
+      <p>10 browser games <span>/</span> <span id="progress">No install</span></p>
     </div>
     <div class="tools" hidden>
       <div role="group" aria-label="Filter games">
@@ -31,6 +31,7 @@
         <button aria-pressed="false">Flight</button>
         <button aria-pressed="false">Strategy</button>
       </div>
+      <button id="daily" aria-pressed="false" title="Fill each new game's seed field with the same UTC date">Daily seed</button>
       <button id="preview" aria-pressed="false">Gameplay previews</button>
     </div>
     <section aria-label="Game library" class="shelf">
@@ -95,7 +96,8 @@
         <div class="caption"><h2>Ternary Drift</h2><span>Space sandbox</span><i aria-hidden="true"></i></div>
       </a>
     </section>
-    <footer>Best on desktop with WebGL enabled. Use your browser’s Back button to return here.</footer>
+    <footer>Best on desktop with WebGL enabled. Use ‹ Arcade to return. Stars save in this browser. Daily seed uses the UTC date.</footer>
   </main>
+  <script src="./shared/tour.js"></script>
 </body>
 </html>

@@ -197,6 +197,14 @@ if (game.player.x <= game.arena.playerSpawn.x) throw new Error("Player thrust in
 if (game.shotsFired < 2) throw new Error("Player weapon input did not spawn shots");
 if (!game.ships.some((ship) => !ship.isPlayer && Math.hypot(ship.vx, ship.vy) > 0)) throw new Error("AI pilots did not manoeuvre");
 
+// The brake command counters momentum through regular ship controls.
+Object.assign(game.player,{angle:Math.PI,vx:75,vy:0,stun:0,alive:true});
+game.input.keys.add("KeyB");
+game.update(1/60);
+game.input.keys.delete("KeyB");
+if (!(game.player.vx>0 && game.player.vx<75 && game.player.control.thrust>0))
+  throw new Error("Brake assist did not apply bounded counter-thrust");
+
 game.pause();
 if (game.mode !== "paused") throw new Error("Pause transition failed");
 game.resume();

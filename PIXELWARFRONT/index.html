@@ -10,8 +10,9 @@
   <meta name="description" content="An original offline real-time strategy game with procedural missions and command-log replays.">
   <link rel="stylesheet" href="../shared/qsol-native.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../shared/tour.css">
 </head>
-<body>
+<body data-cabinet="PIXELWARFRONT">
   <main class="shell">
     <header class="masthead">
       <div>
@@ -42,10 +43,10 @@
                 <button id="randomSeed" class="icon-button" type="button" title="Generate a new seed" aria-label="Generate a new seed">↻</button>
               </div>
               <div class="intro-actions">
-                <button id="startButton" class="primary" type="button">DEPLOY COMMAND</button>
+                <button id="startButton" disabled class="primary" type="button">DEPLOY COMMAND</button>
                 <button id="introReplayButton" type="button">LOAD REPLAY</button>
               </div>
-              <p class="microcopy">Left-drag select · Right-click command · A attack · G gather · P pause</p>
+              <p class="microcopy">Left-drag select · Right-click command · A attack · G gather · H send idle miners · Q select army · P pause</p>
             </div>
           </div>
 
@@ -158,6 +159,9 @@
   </dialog>
 
   <script src="../vendor/three/three.min.js"></script>
+  <script src="../shared/arcade-kit.js"></script>
+  <script src="../shared/afterglow.js"></script>
+  <script src="../shared/tour.js"></script>
   <script src="../shared/qsol-native.js"></script>
   <script src="renderer.js"></script>
   <script src="core.js"></script>

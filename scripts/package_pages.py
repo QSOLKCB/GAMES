@@ -43,9 +43,9 @@ def package(site):
     files = {ROOT / "index.html", ROOT / "LICENSE"}
     for folder, patterns in [
         ("arcade", ("*.css", "*.jpg", "*.js", "*.svg")),
-        ("shared", ("*.css", "*.js", "NOTICE.md")),
+        ("shared", ("*.css", "*.js", "NOTICE.md", "LICENSE")),
         ("vendor", ("*/*.js", "*/*.wasm", "*/LICENSE", "*/NOTICE.md")),
-    ] + [(game, ("index.html", "*.js", "*.css", "data/*.js", "data/*.TXT", "NOTICE.md"))
+    ] + [(game, ("index.html", "*.js", "*.css", "data/*.js", "data/*.TXT", "NOTICE.md", "LICENSE"))
          for game in GAMES]:
         for pattern in patterns:
             files.update((ROOT / folder).glob(pattern))

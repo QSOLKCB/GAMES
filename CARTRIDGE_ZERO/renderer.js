@@ -42,6 +42,7 @@
             "#c9dcc1"
           : p[key];
       s.begin(mono ? "#070907" : p.bg);
+      s.sky.visible = !mono;
       if (!state) {
         s.text("CARTRIDGE ZERO // SEVEN SIGNALS");
         s.finish();
@@ -51,6 +52,13 @@
         id = state.gameId,
         fp = c.FP,
         L = (n) => n / fp;
+      for (const x of [1,159]) {
+        for (let i=0;i<24;i++) {
+          const lit = (i + (s.reducedMotion ? 0 : Math.floor(state.tick/6))) % 8 === 0;
+          s.flat("cabinet","box",x,4+i*8,0,1,lit ? 6 : 3,1,col(lit?"main":"dim"),0,"glow");
+          if (lit) s.halo(x,4+i*8,1,9,col("secondary"));
+        }
+      }
       const box = (group, x, y, w, h, color, z = 0, d = 3) =>
         s.flat(group, "bevel", x, y, z, w, h, d, color);
       const ship = (
@@ -62,6 +70,7 @@
         shape = "dart",
         angle = 0,
       ) => {
+        s.halo(x,y,1,size*2.7,color);
         s.flat(group, shape, x, y, 6, size, size, size * 0.8, color, angle);
         s.flat(
           group,
@@ -95,6 +104,7 @@
           v = c.DIR16[e.angle],
           a = Math.atan2(v.y, v.x),
           color = col(hostile ? "secondary" : "main");
+        s.halo(x,y,0,12,color);
         box(hostile ? "enemies" : "player", x, y, 9, 9, color, 3, 5);
         for (const dx of [-5, 5])
           box("treads", x + dx, y, 2, 11, col("dim"), 2, 3);
@@ -138,6 +148,21 @@
           if (b.hp > 1)
             box("indicators", L(b.x), L(b.y), 3, 1, col("dim"), 5, 1);
         }
+        const ball=g.ball;
+        s.halo(L(ball.x),L(ball.y),4,11,col("secondary"));
+        s.flat("ball","sphere",L(ball.x),L(ball.y),9,1,1,1,col("main"),0,"glow");
+        for (const dx of [-12,12])
+          s.flat("player","box",L(g.paddleX)+dx,178,6,2,4,1,col("secondary"),0,"glow");
+        if (root.Tour?.enabled && (ball.stuck || ball.vy>0)) {
+          // Follow the discrete wall clamps until the paddle plane or first row.
+          let {x,y,vx,vy}=ball;
+          for(let t=1;t<=160 && y>=90*fp && y<174*fp;t++){
+            x+=vx; y+=vy;
+            if(x<=2*fp || x>=158*fp){ x=Math.max(2*fp,Math.min(158*fp,x)); vx=-vx; }
+            if(t%4===0) s.flat("guide","box",L(x),L(y),6,.65,1,1,col("cool"),0,"glow");
+          }
+          if(y>=174*fp) s.ring("guide",L(x),176,8,3,col("main"));
+        }
         box("player", L(g.paddleX), 178, 28, 4, col("main"), 3, 5);
         s.flat(
           "ball",
@@ -150,7 +175,7 @@
           1.7,
           col("secondary"),
         );
-        s.text(g.ball.stuck ? "FIRE TO SERVE" : ui.paused ? "SIGNAL HELD" : "");
+        s.text(g.ball.stuck ? "FIRE TO SERVE" : ui.paused ? "SIGNAL HELD" : ui.autoFire ? "AUTO" : "");
       } else if (id === "gridburn") {
         const lane = (n, y) => 80 + (n - 3) * (7 + Math.max(0, y - 22) * 0.22);
         for (let n = -0.5; n <= 6.5; n++)
@@ -301,7 +326,7 @@
         shots(g.shots);
         shots(g.enemyShots, true);
         s.health(30, 187, 16, 50, g.fuel / 1000, col("main"));
-        s.text(`FUEL ${Math.ceil(g.fuel / 10)}%`);
+        s.text(`FUEL ${Math.ceil(g.fuel / 10)}%${ui.autoFire?" // AUTO":""}`);
       } else if (id === "iron-circuit") {
         for (const wall of g.walls)
           box(
@@ -408,11 +433,11 @@
             col(e.owner === "player" ? "main" : "secondary"),
           );
         s.text(
-          `YOU ${state.score}  AI ${g.aiScore}  ${Math.ceil(g.timeLeft / c.TICK_RATE)}s`,
+          `YOU ${state.score}  AI ${g.aiScore}  ${Math.ceil(g.timeLeft / c.TICK_RATE)}s${ui.autoFire?" // AUTO":""}`,
         );
       }
       if (!["prism-break", "rift-runner", "skywater-command"].includes(id))
-        s.text(ui.paused ? "SIGNAL HELD // P TO RESUME" : "");
+        s.text(ui.paused ? "SIGNAL HELD // P TO RESUME" : ui.autoFire ? "AUTO" : "");
       s.finish();
     }
   }

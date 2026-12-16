@@ -481,6 +481,7 @@
       }
     }
     core.step(state, word);
+    if (mode === "live") window.Tour?.track(state.coresCollected, state.stats.kills, state.stats.sectors);
     handleEvents(state.events);
     if (mode === "replay" && (state.gameOver || state.victory)) updateTelemetry(true);
     if (flash > 0) flash -= 1;
@@ -553,6 +554,7 @@
     replayDialog.showModal();
   }
 
+  startButton.disabled = false;
   startButton.addEventListener("click", () => startRun(seedInput.value, Number(difficultySelect.value), "live", null));
   pauseButton.addEventListener("click", () => setPaused(!paused));
   restartButton.addEventListener("click", restartRun);

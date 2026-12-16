@@ -495,6 +495,7 @@
       } catch (error) {
         // Storage is optional; private/local-file contexts may reject access.
       }
+      if (window.Tour?.daily) this.settings.seed = window.Tour.daily;
       this.syncMenu();
     }
 
@@ -524,7 +525,7 @@
 
     resize() {
       this.width = window.innerWidth;
-      this.height = window.innerHeight;
+      this.height = window.innerHeight - (window.Tour ? 38 : 0);
       this.dpr = Math.min(2, window.devicePixelRatio || 1);
       nodes.canvas.style.width = `${this.width}px`;
       nodes.canvas.style.height = `${this.height}px`;
@@ -750,6 +751,15 @@
     update(dt) {
       this.simulationTime += dt;
       this.player.control = this.player.alive ? this.input.sample() : this.emptyCommand();
+      // Brake by steering into the drift. Use the hull's actual turn and thrust limits.
+      if (this.player.alive && this.input.down("KeyB")) {
+        const p = this.player, cmd = p.control;
+        const speed = Math.hypot(p.vx,p.vy);
+        const error = Core.angleDelta(p.angle,Math.atan2(-p.vy,-p.vx));
+        cmd.turn = speed < 1 ? 0 : Core.clamp(error/(p.config.turnRate*dt),-1,1);
+        cmd.thrust = speed >= 1 && Math.abs(error)<.15 ? Math.min(1,speed*p.config.mass/(p.config.thrust*dt)) : 0;
+        cmd.reverse = cmd.boost = false;
+      }
       for (const ship of this.ships) {
         if (!ship.alive) continue;
         if (!ship.isPlayer) this.updateAI(ship, dt);
@@ -1868,6 +1878,7 @@
     }
 
     render(interpolation) {
+      if (this.mode !== "menu") window.Tour?.track(this.totalKills, this.score, Number(this.level > 1 || this.mode === "levelComplete"));
       this.presentation.render(this, interpolation);
     }
 
@@ -1999,5 +2010,6 @@
 
   window.addEventListener("DOMContentLoaded", () => {
     window.inertiaZero = new InertiaZeroGame();
+    nodes.launch.disabled = false;
   });
 }());

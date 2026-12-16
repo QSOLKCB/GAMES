@@ -8,8 +8,9 @@
   <title>QSOL INERTIA ZERO — Offline Arena</title>
   <link rel="stylesheet" href="../shared/qsol-native.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../shared/tour.css">
 </head>
-<body>
+<body data-cabinet="SUBSPACE">
   <main id="app" class="app is-menu">
     <canvas id="game-canvas" tabindex="0" aria-label="Inertia Zero game arena"></canvas>
     <div class="vignette" aria-hidden="true"></div>
@@ -130,7 +131,7 @@
             </div>
 
             <div class="launch-row">
-              <button id="launch-button" class="launch-button" type="button">
+              <button id="launch-button" disabled class="launch-button" type="button">
                 <span>LAUNCH CAMPAIGN</span>
                 <small>Fixed-step local simulation</small>
                 <b aria-hidden="true">→</b>
@@ -163,6 +164,7 @@
                   <div><dt><kbd>SPACE</kbd> <kbd>CTRL</kbd></dt><dd>Gun</dd></div>
                   <div><dt><kbd>X</kbd> <kbd>TAB</kbd></dt><dd>Ordnance</dd></div>
                   <div><dt><kbd>SHIFT</kbd></dt><dd>Afterburner</dd></div>
+                  <div><dt><kbd>B</kbd></dt><dd>Hold to brake</dd></div>
                   <div><dt><kbd>Q</kbd> / <kbd>R</kbd></dt><dd>Special / repel</dd></div>
                 </dl>
               </div>
@@ -235,7 +237,7 @@
           <article><kbd>P</kbd><kbd>ESC</kbd><b>Pause</b><p>Freezes the local fixed-step simulation.</p></article>
           <article><kbd>PAD</kbd><b>Standard gamepad</b><p>Left stick rotates with fine aim near centre; RT/LT are analog thrust and reverse. A gun, B ordnance, X special, Y repel, RB/LB afterburner, Start launches, pauses and confirms.</p></article>
         </div>
-        <p class="help-tip"><b>DRIFT VECTOR:</b> the teal marker ahead of your hull shows where momentum is carrying you. Turn against it and thrust to brake.</p>
+        <p class="help-tip"><b>DRIFT VECTOR:</b> the teal marker ahead of your hull shows where momentum is carrying you. Hold <kbd>B</kbd> to turn against the drift and brake automatically.</p>
         <p class="help-tip"><b>PILOT TIP:</b> Energy is health, ammunition, boost fuel, and systems power. An empty bank is a death sentence.</p>
       </div>
     </section>
@@ -245,6 +247,9 @@
 
   <noscript>QSOL INERTIA ZERO requires JavaScript. No network connection is required.</noscript>
   <script src="../vendor/three/three.min.js"></script>
+  <script src="../shared/arcade-kit.js"></script>
+  <script src="../shared/afterglow.js"></script>
+  <script src="../shared/tour.js"></script>
   <script src="../shared/qsol-native.js"></script>
   <script src="../shared/qsol-input.js"></script>
   <script src="skins.js"></script>

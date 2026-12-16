@@ -156,6 +156,7 @@
     saveCareer(true);
   }
   function launch(fromSystem) {
+    session.port = null;
     world = F.createFlight(career, fromSystem != null ? { fromSystem } : { station: career.docked });
     if (career.docked) U.undock(career);
     session.camera.x = world.player.x; session.camera.y = world.player.y;
@@ -205,6 +206,7 @@
   }
   function waypoint() {
     if (!world) return null;
+    if (session.port) return session.port;
     const next = routeNext();
     if (next != null) { const g = world.layout.gates.find((x) => x.to === next); if (g) return { x: g.x, y: g.y, label: `Gate to ${g.name}`, gate: next }; }
     // Courier destination stations in this system.
@@ -517,7 +519,7 @@
     if (ds.sellSlot) { act(() => U.sellEquipment(career, ds.sellSlot, Number(ds.pos))); return; }
     if (ds.accept != null) { const offer = U.offers(career, career.docked)[Number(ds.accept)]; if (offer) act(() => { U.accept(career, offer); toast("Contract accepted. Plot a route from the contract card or the map."); }); return; }
     if (ds.abandon) { act(() => U.abandon(career, ds.abandon)); return; }
-    if (ds.route != null) { session.routeTo = Number(ds.route) === career.system ? null : Number(ds.route); session.mapSelect = Number(ds.route); session.lastMapKey = ""; toast(session.routeTo == null ? "That is here." : `Route plotted to ${career.war.galaxy.systems[session.routeTo].name}.`); renderMap(); return; }
+    if (ds.route != null) { session.port = null; session.routeTo = Number(ds.route) === career.system ? null : Number(ds.route); session.mapSelect = Number(ds.route); session.lastMapKey = ""; toast(session.routeTo == null ? "That is here." : `Route plotted to ${career.war.galaxy.systems[session.routeTo].name}.`); renderMap(); return; }
   });
   function action(name) {
     switch (name) {
@@ -526,7 +528,7 @@
       case "audio": audio.toggle(); return;
       case "map": openMap(); return;
       case "close-map": closeMap(); return;
-      case "clear-route": session.routeTo = null; session.lastMapKey = ""; renderMap(); return;
+      case "clear-route": session.port = null; session.routeTo = null; session.lastMapKey = ""; renderMap(); return;
       case "pause": if (session.mode === "flight") ui.pause.hidden = false; return;
       case "resume": ui.pause.hidden = true; ui.canvas.focus({ preventScroll: true }); return;
       case "menu": if (world) F.persist(world, career); saveCareer(true); world = null; career = null; showTitle(); return;
@@ -558,7 +560,16 @@
     if (key === "p" || key === "escape") { ui.pause.hidden = !ui.pause.hidden; event.preventDefault(); return; }
     if (!ui.pause.hidden) return;
     if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", " ", "shift", "f"].includes(key)) { session.keys.add(key); event.preventDefault(); return; }
-    if (key === "e") interact();
+    if (key === "n" && !event.repeat) {
+      const p = world.player;
+      const distance = st => Math.hypot(st.x-p.x,st.y-p.y);
+      const ports = [...world.layout.stations].sort((a,b)=>distance(a)-distance(b));
+      const st = ports[session.port ? ports.findIndex(v=>v.id===session.port.station)+1 : 0];
+      session.port = st ? {x:st.x,y:st.y,label:st.name,station:st.id} : null;
+      session.autopilot = false;
+      toast(st ? "Port selected: "+st.name+" · J autopilot" : "Port guidance cleared.");
+    }
+    else if (key === "e") interact();
     else if (key === "tab") { event.preventDefault(); world.player.target = F.nextTarget(world, career, event.shiftKey ? -1 : 1, false); }
     else if (key === "r") world.player.target = F.nextTarget(world, career, 1, true);
     else if (key === "t") world.player.target = null;
@@ -635,6 +646,7 @@
     if (session.toastTimer > 0) { session.toastTimer -= dt; if (session.toastTimer <= 0) ui.toast.classList.remove("show"); }
     const width = ui.canvas.clientWidth || innerWidth, height = ui.canvas.clientHeight || innerHeight;
     const wp = world && session.mode === "flight" ? waypoint() : null;
+    if (career) window.Tour?.track(career.stats.trades, career.stats.jumps, career.stats.missions);
     presentation.render({
       world: session.mode === "flight" || session.mode === "dead" ? world : null, camera: session.camera, width, height, time: time / 1000,
       reduced: presentation.stage.reducedMotion, seed: career ? career.seed ^ career.system : 1, waypoint: wp, routeGate: wp ? wp.gate : null,
@@ -683,6 +695,8 @@
       if (saved.difficulty && U.DIFFICULTIES[saved.difficulty]) ui.difficulty.value = saved.difficulty;
       if (saved.seed) ui.seed.value = saved.seed;
     } catch (_e) { /* optional */ }
+    if (window.Tour?.daily) ui.seed.value=window.Tour.daily;
+    ui.begin.disabled = false;
     showTitle();
     requestAnimationFrame(frame);
   }

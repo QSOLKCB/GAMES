@@ -45,6 +45,10 @@ async function boot() {
   };
   window.SignalBreachSampler = { load: async (seed, count) => ({ samples: core.fallbackSamples(seed, count), runtime: "TEST" }) };
   window.THREE = { ...THREE, WebGLRenderer: class { setPixelRatio() {} setSize() {} render() {} } };
+  const shared = {window,atob,document:{body:{dataset:{cabinet:"SIGNAL_BREACH"}}}};
+  for (const file of ["arcade-kit.js","afterglow.js"]) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../../shared",file),"utf8"),shared);
+  }
   let frame;
   let time = 0;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../app.js"), "utf8"), {

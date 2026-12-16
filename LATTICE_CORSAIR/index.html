@@ -9,8 +9,9 @@
   <title>LATTICE CORSAIR — Offline Space Captain</title>
   <link rel="stylesheet" href="../shared/qsol-native.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../shared/tour.css">
 </head>
-<body>
+<body data-cabinet="LATTICE_CORSAIR">
   <main id="app" class="app is-title">
     <canvas id="game" tabindex="0" aria-label="Flight view. W thrust, A and D turn, Space fire, E dock or jump."></canvas>
 
@@ -94,7 +95,7 @@
             </label>
             <label>Galaxy seed<span class="seed-row"><input id="seedInput" type="text" maxlength="24" value="FIRST-LANE" spellcheck="false"><button id="randomSeed" type="button">Random</button></span></label>
             <div class="actions">
-              <button id="beginButton" class="primary" type="button">Launch career <kbd>Enter</kbd></button>
+              <button id="beginButton" disabled class="primary" type="button">Launch career <kbd>Enter</kbd></button>
               <button id="continueButton" type="button" hidden>Continue career</button>
               <button type="button" data-action="help">How to fly</button>
             </div>
@@ -123,6 +124,7 @@
           <div><dt>Space</dt><dd>Fire</dd></div>
           <div><dt>F</dt><dd>Missile (needs a target)</dd></div>
           <div><dt>Shift</dt><dd>Afterburner</dd></div>
+          <div><dt>N</dt><dd>Nearest port / cycle ports / restore route</dd></div>
           <div><dt>E</dt><dd>Dock / jump (slow down)</dd></div>
           <div><dt>Tab / R</dt><dd>Cycle target / nearest hostile</dd></div>
           <div><dt>J</dt><dd>Autopilot to route or target</dd></div>
@@ -161,6 +163,9 @@
 
   <noscript>LATTICE CORSAIR needs JavaScript. No network connection is required.</noscript>
   <script src="../vendor/three/three.min.js"></script>
+  <script src="../shared/arcade-kit.js"></script>
+  <script src="../shared/afterglow.js"></script>
+  <script src="../shared/tour.js"></script>
   <script src="../shared/qsol-native.js"></script>
   <script src="../shared/qsol-input.js"></script>
   <script src="../SUBSPACE/skins.js"></script>
