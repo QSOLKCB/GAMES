@@ -2010,5 +2010,6 @@
 
   window.addEventListener("DOMContentLoaded", () => {
     window.inertiaZero = new InertiaZeroGame();
+    nodes.launch.disabled = false;
   });
 }());

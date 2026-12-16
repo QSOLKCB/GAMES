@@ -82,3 +82,28 @@ for (const [,id] of links) {
   assert.equal(blocked.ui[".rank"].textContent,"★ 3/3");
 }
 console.log("PASS 30 challenge slots, preference isolation, persistence and unavailable storage");
+
+// Check the real extruded dart and instance transforms. Only GPU and DOM setup
+// are stubbed. Stage.shape flips the source outline's Y axis before extrusion.
+const T={...window.THREE,WebGLRenderer:class {}};
+const host={THREE:T, Tour:{enabled:true},addEventListener(){},matchMedia:()=>({addEventListener(){}})};
+const surface={window:host, document:{body:{dataset:{cabinet:"LATTICE_CORSAIR"}},createElement:()=>({})}};
+for(const file of ["afterglow","qsol-native"]) runInNewContext(read("shared/"+file+".js"),surface);
+const view=new host.QsolNative.Stage({width:640,height:480,addEventListener(){},parentElement:{appendChild(){}}});
+const position=view.geometries.get("dart").attributes.position;
+const tip=new T.Vector3(0,-Infinity,0);
+for(let i=0;i<position.count;i++) if(position.getY(i)>tip.y) tip.fromBufferAttribute(position,i);
+assert.ok(tip.y>=1 && Math.abs(tip.x)<.01);
+for(const [x,y] of [[100,0],[-100,0],[0,100],[0,-100],[-100,100]]) {
+  view.begin();
+  host.Afterglow.pointer(view,0,0,1,{x,y},32,"#ffcc00");
+  const {mesh,used}=view.batches.get("bearing/dart/glow");
+  assert.equal(used,1);
+  const matrix=new T.Matrix4();
+  mesh.getMatrixAt(0,matrix);
+  const center=new T.Vector3().setFromMatrixPosition(matrix);
+  const dir=new T.Vector3(x,-y,0).normalize();
+  assert.ok(center.dot(dir)>31.99);
+  assert.ok(tip.clone().applyMatrix4(matrix).sub(center).dot(dir)>6.99);
+}
+console.log("PASS objective bearings point at their targets in all quadrants");

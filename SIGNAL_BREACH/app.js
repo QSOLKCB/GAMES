@@ -266,6 +266,7 @@
   canvas.addEventListener("contextmenu", (event) => event.preventDefault());
   document.querySelectorAll("[data-hold]").forEach((button) => { const bit = core.INPUT[button.dataset.hold]; const down = (event) => { event.preventDefault(); held |= bit; }; const up = (event) => { event.preventDefault(); held &= ~bit; }; button.addEventListener("pointerdown", down); button.addEventListener("pointerup", up); button.addEventListener("pointercancel", up); });
   document.querySelectorAll("[data-tap]").forEach((button) => button.addEventListener("click", () => { tapped |= core.INPUT[button.dataset.tap]; }));
+  startButton.disabled = false;
   startButton.addEventListener("click", start); againButton.addEventListener("click", resetToBoot); restartButton.addEventListener("click", resetToBoot);
   document.querySelector("#fullscreenButton").addEventListener("click", () => { if (shell.requestFullscreen) shell.requestFullscreen(); });
   audioButton.addEventListener("click", async () => { if (!audio) audio = makeAudio(); if (!audio) { audioButton.textContent = "AUDIO UNAVAILABLE"; return; } await audio.context.resume(); const enabled = audio.master.gain.value > 0; audio.master.gain.value = enabled ? 0 : .18; audioButton.textContent = enabled ? "AUDIO OFF" : "AUDIO ON"; audioButton.setAttribute("aria-pressed", String(!enabled)); });

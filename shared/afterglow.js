@@ -157,6 +157,7 @@
     const dx=target.x-x,dy=target.y-y,d=Math.hypot(dx,dy);
     if(d<r+12)return;
     const a=Math.atan2(dy,dx);
+    // Stage.shape maps the dart nose (0,-1) to +Y. Stage.flat applies -angle.
     stage.flat("bearing","dart",x+r*dx/d,y+r*dy/d,z,5,7,1,tint,a+Math.PI/2,"glow");
   }
   function compass(scene) {

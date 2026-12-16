@@ -729,6 +729,7 @@
     setStatus(`Command replay generated at tick ${recorder.ticks.toLocaleString()}.`);
   }
 
+  ui.start.disabled = false;
   ui.start.addEventListener("click", () => startLive(ui.seedInput.value));
   ui.seedInput.addEventListener("keydown", (event) => { if (event.key === "Enter") startLive(ui.seedInput.value); });
   ui.randomSeed.addEventListener("click", randomSeedText);

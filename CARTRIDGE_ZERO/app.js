@@ -467,6 +467,7 @@
     replayDialog.showModal();
   }
 
+  startButton.disabled = false;
   startButton.addEventListener("click", () => startRun(selectedGameId, seedInput.value, Number(difficultySelect.value), "live", null));
   resetButton.addEventListener("click", resetRun);
   selectButton.addEventListener("click", returnToMenu);

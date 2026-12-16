@@ -696,6 +696,7 @@
       if (saved.seed) ui.seed.value = saved.seed;
     } catch (_e) { /* optional */ }
     if (window.Tour?.daily) ui.seed.value=window.Tour.daily;
+    ui.begin.disabled = false;
     showTitle();
     requestAnimationFrame(frame);
   }

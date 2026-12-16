@@ -333,6 +333,7 @@
   });
   window.addEventListener("blur", () => { held = 0; });
 
+  startButton.disabled = false;
   startButton.addEventListener("click", start);
   restartButton.addEventListener("click", () => { bootLayer.hidden = false; dockLayer.hidden = true; state = null; held = 0; tapped = 0; });
   audioButton.addEventListener("click", async () => {

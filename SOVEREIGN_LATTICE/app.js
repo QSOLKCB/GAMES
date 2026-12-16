@@ -898,6 +898,7 @@
     for (const [el, value] of [[ui.size, saved.size], [ui.rivals, saved.rivals], [ui.turns, saved.turns]]) if (value && [...el.options].some((o) => o.value === value)) el.value = value;
     if (typeof saved.seed === "string" && saved.seed) ui.seed.value = saved.seed;
     if (window.Tour?.daily) ui.seed.value=window.Tour.daily;
+    ui.begin.disabled = false;
     showTitle();
     requestAnimationFrame(frame);
   }
